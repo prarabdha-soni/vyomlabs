@@ -38,7 +38,7 @@ function validate(field: Required, v: Values): string | undefined {
 }
 
 const fieldClass = (invalid: boolean) =>
-  `w-full rounded-xl border bg-white px-4 text-base text-navy ${invalid ? "border-error" : "border-field"}`;
+  `w-full rounded-[2px] border bg-white px-4 text-base text-obsidian ${invalid ? "border-error" : "border-field"}`;
 
 function ErrorText({ id, children }: { id: string; children: ReactNode }) {
   return (
@@ -67,7 +67,7 @@ function Field({
 }) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <label htmlFor={id} className="text-sm leading-5 font-medium text-navy">
+      <label htmlFor={id} className="text-sm leading-5 font-medium text-obsidian">
         {label}
       </label>
       {children}
@@ -104,13 +104,13 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
   // No endpoint configured: show the email address instead of the form.
   if (!endpoint) {
     return (
-      <div className="flex flex-col gap-3 rounded-3xl bg-panel p-[clamp(24px,3.33vw,48px)]">
-        <p className="m-0 text-xs leading-4 font-semibold tracking-[0.1em] text-muted uppercase">
+      <div className="flex flex-col gap-3 rounded-[2px] border border-line bg-surface p-[clamp(24px,3.33vw,48px)]">
+        <p className="m-0 text-xs leading-4 font-semibold tracking-[0.14em] text-muted uppercase">
           {contact.fallbackLabel}
         </p>
         <a
           href={mailtoHref(values.topic ? subject : undefined)}
-          className="text-[clamp(24px,2.5vw,36px)] leading-[1.25] tracking-[-0.015em] text-navy no-underline [overflow-wrap:anywhere]"
+          className="text-[clamp(24px,2.5vw,36px)] leading-[1.25] font-light tracking-[-0.015em] text-obsidian no-underline [overflow-wrap:anywhere]"
         >
           <span className="u-link">{email}</span>
         </a>
@@ -120,15 +120,15 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-3xl bg-panel p-[clamp(24px,3.33vw,48px)]">
+      <div role="status" className="flex flex-col gap-3 rounded-[2px] border border-line bg-surface p-[clamp(24px,3.33vw,48px)]">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="15" stroke="#0E2A5C" strokeWidth="1.5" />
-          <path d="M10 16.5l4 4 8-9" stroke="#F5A524" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="16" cy="16" r="15" stroke="#123B40" strokeWidth="1.5" />
+          <path d="M10 16.5l4 4 8-9" stroke="#123B40" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h3
           ref={successRef}
           tabIndex={-1}
-          className="m-0 text-[28px] leading-[1.2] font-normal tracking-[-0.02em] text-navy outline-none"
+          className="m-0 text-[28px] leading-[1.2] font-light tracking-[-0.02em] text-obsidian outline-none"
         >
           {t.successTitle}
         </h3>
@@ -202,7 +202,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
     <form
       noValidate
       onSubmit={onSubmit}
-      className="relative grid grid-cols-1 gap-x-5 gap-y-6 rounded-3xl bg-panel p-[clamp(24px,3.33vw,48px)] sm:grid-cols-2"
+      className="relative grid grid-cols-1 gap-x-5 gap-y-6 rounded-[2px] border border-line bg-surface p-[clamp(24px,3.33vw,48px)] sm:grid-cols-2"
     >
       <Field id="contact-name" label={t.name} error={errors.name}>
         <input
@@ -265,7 +265,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
               {t.topicPlaceholder}
             </option>
             {t.topics.map((topic) => (
-              <option key={topic} value={topic} className="text-navy">
+              <option key={topic} value={topic} className="text-obsidian">
                 {topic}
               </option>
             ))}
@@ -278,7 +278,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
             stroke="currentColor"
             strokeWidth="1.6"
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-navy"
+            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-obsidian"
           >
             <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -309,7 +309,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
             required
             checked={values.consent}
             onChange={(e) => update("consent", e.target.checked)}
-            className="mt-0.5 size-5 shrink-0 cursor-pointer accent-navy"
+            className="mt-0.5 size-5 shrink-0 cursor-pointer accent-teal"
             {...invalid("consent")}
           />
           <label htmlFor="contact-consent" className="text-sm leading-[1.5] text-body">
@@ -317,7 +317,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
             <Link
               href="/privacy"
               target="_blank"
-              className="font-medium text-navy underline underline-offset-2"
+              className="font-medium text-teal underline underline-offset-2"
             >
               {t.consentLink}
             </Link>
@@ -338,7 +338,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
         {status === "error" && (
           <p
             role="alert"
-            className="m-0 rounded-xl border border-error/30 bg-white px-4 py-3 text-sm leading-5 text-error"
+            className="m-0 rounded-[2px] border border-error/30 bg-white px-4 py-3 text-sm leading-5 text-error"
           >
             {t.failure}{" "}
             <a href={mailtoHref()} className="font-medium text-error underline underline-offset-2">
@@ -347,7 +347,7 @@ export default function ContactForm({ endpoint, email }: { endpoint: string; ema
             .
           </p>
         )}
-        <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
+        <button type="submit" className="btn btn-obsidian" disabled={status === "sending"}>
           {status === "sending" ? t.sending : t.submit}
           <ArrowIcon />
         </button>

@@ -24,7 +24,48 @@ export const site = {
   title: "Vyom Labs — Advancing medicine with data and AI",
   description:
     "Vyom Labs brings together clinical data, AI and partner hospitals to help develop better treatments for metabolic disease.",
-  ogImageAlt: "Illustrative render of a small-molecule drug scaffold",
+  ogImageAlt: "Conceptual illustration of a cell surrounded by a network of connected data points",
+};
+
+// Scientific imagery, all in /public/images/vyom. These are conceptual
+// illustrations, not microscopy or validated molecular structures.
+const images = {
+  heroCell: {
+    src: "/images/vyom/hero-cell.webp",
+    width: 1672,
+    height: 941,
+    alt: "Conceptual illustration of a cell surrounded by a network of connected data points and a strand of DNA",
+  },
+  atlas: {
+    src: "/images/vyom/vyom-atlas.webp",
+    width: 1122,
+    height: 1402,
+    alt: "Conceptual illustration of a human figure formed from connected data points, with strands of DNA",
+  },
+  insights: {
+    src: "/images/vyom/vyom-insights.webp",
+    width: 1402,
+    height: 1122,
+    alt: "Conceptual illustration of a protein structure with a small molecule bound in its pocket",
+  },
+  diabetes: {
+    src: "/images/vyom/research-diabetes.webp",
+    width: 1402,
+    height: 1122,
+    alt: "Conceptual illustration of pancreatic beta cells releasing insulin granules",
+  },
+  fattyLiver: {
+    src: "/images/vyom/research-fatty-liver.webp",
+    width: 1402,
+    height: 1122,
+    alt: "Conceptual illustration of liver cells filled with fat droplets",
+  },
+  muscle: {
+    src: "/images/vyom/research-muscle-metabolism.webp",
+    width: 1402,
+    height: 1122,
+    alt: "Conceptual illustration of muscle fibres and their mitochondria",
+  },
 };
 
 export const nav = {
@@ -48,12 +89,7 @@ export const hero = {
   subline: site.description,
   primaryCta: { label: "Contact us", href: "#contact" },
   secondaryCta: { label: "Our approach", href: "#approach" },
-  image: {
-    src: "/images/hero-molecule",
-    width: 1800,
-    height: 1350,
-    alt: "Illustrative render of a small-molecule drug scaffold",
-  },
+  image: images.heroCell,
 };
 
 export const about = {
@@ -67,12 +103,6 @@ export const why = {
   eyebrow: "Why it matters",
   title: "Medicine is only as good as its data.",
   body: "Many people are underrepresented in the research behind today’s treatments, and diseases like diabetes can look very different from one population to the next. More representative data leads to better care for everyone.",
-  image: {
-    src: "/images/islet",
-    width: 1600,
-    height: 1200,
-    alt: "Illustrative render of a pancreatic islet, a cluster of insulin-producing cells",
-  },
   stats: [
     {
       value: "101M",
@@ -108,12 +138,14 @@ export const approach = {
       icon: "network",
       title: "Real-world data",
       body: "Long-term clinical records from partner hospitals, collected with consent and protected by design.",
+      image: images.atlas,
     },
     {
       number: "02",
       icon: "chart",
       title: "AI and analytics",
       body: "Models that turn complex clinical data into clear, reliable insight for research teams.",
+      image: images.insights,
     },
     {
       number: "03",
@@ -128,24 +160,21 @@ export const focus = {
   eyebrow: "Focus areas",
   title: "Where we focus first.",
   body: "We start with metabolic disease, where better data can make the biggest difference.",
-  image: {
-    src: "/images/liver-cells",
-    width: 2400,
-    height: 800,
-    alt: "Illustrative render of liver cells storing droplets of fat",
-  },
   areas: [
     {
       title: "Diabetes",
       body: "How type 2 diabetes develops and progresses, including in people at a normal weight.",
+      image: images.diabetes,
     },
     {
       title: "Liver health",
       body: "Fatty liver disease (MASLD and MASH), from early detection to treatment response.",
+      image: images.fattyLiver,
     },
     {
       title: "Muscle and metabolism",
       body: "How metabolic treatments, including new obesity medicines, affect muscle and strength.",
+      image: images.muscle,
     },
   ],
 };
@@ -176,12 +205,6 @@ export const trust = {
       body: "Our studies are reviewed and approved by independent ethics committees.",
     },
   ],
-  image: {
-    src: "/images/helix",
-    width: 2400,
-    height: 900,
-    alt: "Illustrative render of a DNA double helix inside a cloud of data points",
-  },
 };
 
 export type TeamMember = {
@@ -280,6 +303,7 @@ export const footer = {
     { label: "Terms of use", href: "/terms" },
   ],
   copyright: "© 2026 Vyom Labs. All rights reserved.",
+  imageNote: "Images on this site are conceptual scientific illustrations, not microscopy or validated molecular structures.",
 };
 
 // Legal pages: headings only. The body text must be written with a lawyer.

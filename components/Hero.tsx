@@ -1,53 +1,66 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { hero } from "@/content";
-import { ArrowIcon } from "./ui";
+import { ArrowIcon, container } from "./ui";
+
+/** Entrance stagger for the hero text (see .hero-in in globals.css). */
+const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="overflow-hidden bg-white">
-      <div className="mx-auto max-w-[1288px] px-6 pt-6 pb-[clamp(56px,6.67vw,96px)]">
-        <div className="flex flex-wrap gap-8">
-          <div className="relative z-[1] flex min-w-0 flex-[1_1_640px] flex-col gap-8 self-end pt-[clamp(32px,6.67vw,96px)]">
-            <div className="flex flex-col gap-6">
-              <h1
-                id="hero-title"
-                className="m-0 text-[clamp(40px,5vw,72px)] leading-[1.03] font-normal tracking-[-0.035em] text-navy"
-              >
-                {hero.titleLines[0]}
-                <br />
-                {hero.titleLines[1]}
-              </h1>
-              <p className="m-0 max-w-[560px] text-[clamp(18px,1.39vw,20px)] leading-[1.6] text-pretty text-body">
-                {hero.subline}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a href={hero.primaryCta.href} className="btn btn-primary">
-                {hero.primaryCta.label}
-                <ArrowIcon />
-              </a>
-              <a href={hero.secondaryCta.href} className="btn btn-outline">
-                {hero.secondaryCta.label}
-              </a>
-            </div>
-          </div>
-          <div className="min-w-0 flex-[1_1_480px] self-start">
-            {/* Drifts down gently on scroll (see Motion.tsx). */}
-            <div data-drift="">
-              <Image
-                src={hero.image.src}
-                width={hero.image.width}
-                height={hero.image.height}
-                alt={hero.image.alt}
-                sizes="(min-width: 1200px) 640px, calc(110vw - 53px)"
-                preload
-                fetchPriority="high"
-                loading="eager"
-                className="block h-auto w-full origin-top-right scale-110"
-              />
-            </div>
+    // Pulled up under the sticky header, which starts transparent on the home page.
+    <section
+      aria-labelledby="hero-title"
+      className="on-dark relative isolate -mt-[104px] overflow-hidden bg-obsidian text-ivory"
+    >
+      <div
+        className={`${container} relative z-10 flex flex-col pt-[calc(104px+clamp(28px,7vw,56px))] pb-10 sm:pb-14 lg:min-h-[clamp(640px,56.25vw,880px)] lg:justify-center lg:pt-[104px] lg:pb-14`}
+      >
+        <div className="flex max-w-[680px] flex-col gap-7">
+          <h1
+            id="hero-title"
+            style={delay(80)}
+            className="hero-in m-0 text-[clamp(44px,6vw,88px)] leading-[1.02] font-light tracking-[-0.035em] text-ivory"
+          >
+            {hero.titleLines[0]}
+            <br />
+            {hero.titleLines[1]}
+          </h1>
+          <p
+            style={delay(200)}
+            className="hero-in m-0 max-w-[560px] text-[clamp(18px,1.39vw,20px)] leading-[1.6] text-pretty text-mist"
+          >
+            {hero.subline}
+          </p>
+          <div style={delay(320)} className="hero-in mt-2 flex flex-wrap gap-3">
+            <a href={hero.primaryCta.href} className="btn btn-ivory">
+              {hero.primaryCta.label}
+              <ArrowIcon />
+            </a>
+            <a href={hero.secondaryCta.href} className="btn btn-ghost">
+              {hero.secondaryCta.label}
+            </a>
           </div>
         </div>
+      </div>
+
+      {/* Phones and tablets: the image sits below the text, uncropped around the cell.
+          From 1024px: a full-bleed background with the cell on the right. */}
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto">
+        {/* Drifts down gently on scroll (see Motion.tsx); the extra 20px above covers the gap. */}
+        <div data-drift="" className="absolute inset-0 lg:-top-5">
+          <Image
+            src={hero.image.src}
+            alt={hero.image.alt}
+            fill
+            sizes="(min-width: 640px) 100vw, 134vw"
+            preload
+            fetchPriority="high"
+            loading="eager"
+            className="hero-settle object-cover object-[92%_50%] sm:object-center lg:object-[62%_45%]"
+          />
+        </div>
+        <div aria-hidden="true" className="hero-shade absolute inset-0" />
       </div>
     </section>
   );

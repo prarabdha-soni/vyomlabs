@@ -1,17 +1,17 @@
 import { CONTACT_EMAIL, FORM_ENDPOINT, contact, mailtoHref } from "@/content";
 import ContactForm from "./ContactForm";
-import { Eyebrow, h2Class, leadClass } from "./ui";
+import { Eyebrow, container, h2Class, leadClass } from "./ui";
 
-const detailLabel = "text-xs leading-4 font-semibold tracking-[0.1em] text-muted uppercase";
+const detailLabel = "text-xs leading-4 font-semibold tracking-[0.14em] text-muted uppercase";
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-white">
-      <div className="mx-auto max-w-[1288px] px-6 pt-[clamp(72px,9.45vw,136px)] pb-[clamp(56px,5.56vw,80px)]">
+    <section id="contact" aria-labelledby="contact-title" className="bg-ivory">
+      <div className={`${container} py-[clamp(80px,9vw,128px)]`}>
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
             <Eyebrow reveal>{contact.eyebrow}</Eyebrow>
-            <h2 id="contact-title" data-reveal="" className={`${h2Class} text-navy`}>
+            <h2 id="contact-title" data-reveal="" className={`${h2Class} text-obsidian`}>
               {contact.title}
             </h2>
             <p data-reveal="" className={`${leadClass} max-w-[440px] text-body`}>
@@ -23,7 +23,7 @@ export default function Contact() {
                 <div className="flex flex-col gap-2">
                   <dt className={detailLabel}>{contact.emailLabel}</dt>
                   <dd className="m-0">
-                    <a href={mailtoHref()} className="text-xl text-navy no-underline [overflow-wrap:anywhere]">
+                    <a href={mailtoHref()} className="text-xl font-light text-obsidian no-underline [overflow-wrap:anywhere]">
                       <span className="u-link">{CONTACT_EMAIL}</span>
                     </a>
                   </dd>
@@ -31,7 +31,7 @@ export default function Contact() {
               )}
               <div className="flex flex-col gap-2">
                 <dt className={detailLabel}>{contact.locationLabel}</dt>
-                <dd className="m-0 text-xl text-navy">{contact.location}</dd>
+                <dd className="m-0 text-xl font-light text-obsidian">{contact.location}</dd>
               </div>
             </dl>
           </div>

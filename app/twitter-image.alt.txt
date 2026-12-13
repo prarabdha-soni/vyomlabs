@@ -1,1 +1,1 @@
-Illustrative render of a small-molecule drug scaffold
+Conceptual illustration of a cell surrounded by a network of connected data points

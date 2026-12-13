@@ -24,7 +24,7 @@ export default function Header({ home }: { home: boolean }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // White background + bottom rule once the page has scrolled.
+  // Solid background once the page has scrolled.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
@@ -78,14 +78,15 @@ export default function Header({ home }: { home: boolean }) {
     history.pushState(null, "", hash);
   };
 
-  const solid = scrolled || open;
+  // On the home page the header starts transparent over the dark hero.
+  const solid = scrolled || open || !home;
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="on-dark sticky top-0 z-50 text-ivory">
       {/* Background layer fades in, so only opacity animates. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-10 bg-white shadow-[0_1px_0_var(--color-line)] transition-opacity duration-200 ${
+        className={`pointer-events-none absolute inset-0 -z-10 bg-obsidian shadow-[0_1px_0_rgb(244_242_237/0.08)] transition-opacity duration-200 ${
           solid ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -110,14 +111,14 @@ export default function Header({ home }: { home: boolean }) {
                 <HashLink
                   home={home}
                   hash={link.href}
-                  className="u-link text-base font-medium text-navy no-underline"
+                  className="u-link text-[15px] font-medium tracking-[0.01em] text-ivory no-underline"
                 >
                   {link.label}
                 </HashLink>
               </li>
             ))}
           </ul>
-          <HashLink home={home} hash={nav.cta.href} className="btn btn-primary h-12 px-6">
+          <HashLink home={home} hash={nav.cta.href} className="btn btn-ivory">
             {nav.cta.label}
             <ArrowIcon />
           </HashLink>
@@ -131,7 +132,7 @@ export default function Header({ home }: { home: boolean }) {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="btn btn-outline size-12 p-0 lg:hidden"
+          className="btn btn-ghost size-12 p-0 lg:hidden"
         >
           <svg
             width="20"
@@ -151,7 +152,7 @@ export default function Header({ home }: { home: boolean }) {
       {/* Mobile panel */}
       <div
         aria-hidden="true"
-        className={`absolute inset-x-0 top-full h-dvh bg-navy/20 transition-opacity duration-200 lg:hidden ${
+        className={`absolute inset-x-0 top-full h-dvh bg-obsidian/60 transition-opacity duration-200 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -159,17 +160,17 @@ export default function Header({ home }: { home: boolean }) {
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-104px)] overflow-y-auto border-b border-line bg-white lg:hidden"
+        className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-104px)] overflow-y-auto border-y border-ivory/10 bg-obsidian lg:hidden"
       >
         <div className="mx-auto max-w-[1288px] px-6 pt-2 pb-8">
           <ul className="m-0 list-none p-0" role="list">
             {nav.links.map((link) => (
-              <li key={link.label} className="border-b border-line">
+              <li key={link.label} className="border-b border-ivory/10">
                 <HashLink
                   home={home}
                   hash={link.href}
                   onClick={(e) => onMenuLink(e, link.href)}
-                  className="flex min-h-14 items-center text-xl text-navy no-underline"
+                  className="flex min-h-14 items-center text-xl font-light text-ivory no-underline"
                 >
                   {link.label}
                 </HashLink>
@@ -180,7 +181,7 @@ export default function Header({ home }: { home: boolean }) {
             home={home}
             hash={nav.cta.href}
             onClick={(e) => onMenuLink(e, nav.cta.href)}
-            className="btn btn-primary mt-6 flex w-full"
+            className="btn btn-ivory mt-6 flex w-full"
           >
             {nav.cta.label}
             <ArrowIcon />

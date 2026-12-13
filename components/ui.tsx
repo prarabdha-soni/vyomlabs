@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 
-/** Small uppercase label with the accent square, used above section headings. */
+/** Small uppercase label with the gold square, used above section headings. */
 export function Eyebrow({
   children,
   tone = "light",
@@ -11,6 +11,7 @@ export function Eyebrow({
   className = "",
 }: {
   children: ReactNode;
+  /** "light" sections: teal text. "dark" sections: gold text. */
   tone?: "light" | "dark";
   as?: "p" | "h2";
   id?: string;
@@ -21,17 +22,17 @@ export function Eyebrow({
     <Tag
       id={id}
       data-reveal={reveal ? "" : undefined}
-      className={`m-0 flex items-center gap-2.5 text-xs leading-4 font-semibold tracking-[0.1em] uppercase ${
-        tone === "dark" ? "text-on-navy" : "text-navy"
+      className={`m-0 flex items-center gap-3 text-xs leading-4 font-semibold tracking-[0.16em] uppercase ${
+        tone === "dark" ? "text-gold" : "text-teal"
       } ${className}`}
     >
-      <span aria-hidden="true" className="size-2 shrink-0 rounded-[2px] bg-accent" />
+      <span aria-hidden="true" className="size-1.5 shrink-0 bg-gold" />
       <span>{children}</span>
     </Tag>
   );
 }
 
-export function ArrowIcon({ className = "stroke-accent", strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
+export function ArrowIcon({ className = "stroke-current", strokeWidth = 1.6 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg
       width="16"
@@ -55,29 +56,30 @@ export function LinkedInIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+/** The ring-and-orbit mark, drawn for dark backgrounds. */
 export function LogoMark() {
   return (
     <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="14" cy="14" r="12" stroke="#0E2A5C" strokeWidth="1.6" />
+      <circle cx="14" cy="14" r="12" stroke="#F4F2ED" strokeWidth="1.6" />
       <ellipse
         cx="14"
         cy="14"
         rx="12.5"
         ry="4.5"
         transform="rotate(-24 14 14)"
-        stroke="#F5A524"
+        stroke="#C9A66B"
         strokeWidth="1.8"
       />
-      <circle cx="14" cy="14" r="2.6" fill="#0E2A5C" />
+      <circle cx="14" cy="14" r="2.6" fill="#F4F2ED" />
     </svg>
   );
 }
 
-/** "VYOM" (600, navy) followed by "LABS" (400, muted), same letter-spacing. */
+/** "VYOM" (600) followed by "LABS" (400, muted), same letter-spacing. */
 export function Wordmark() {
   return (
     <span className="text-xl whitespace-nowrap tracking-[0.18em]">
-      <span className="font-semibold text-navy">VYOM</span> <span className="font-normal text-muted">LABS</span>
+      <span className="font-semibold text-ivory">VYOM</span> <span className="font-normal text-mist">LABS</span>
     </span>
   );
 }
@@ -114,8 +116,11 @@ export function HashLink({ hash, home, children, ...rest }: HashLinkProps) {
   );
 }
 
-/** Shared heading styles from the design. */
+/** Shared heading styles: large, light and tightly tracked. */
 export const h2Class =
-  "m-0 text-[clamp(34px,3.6vw,52px)] leading-[1.08] font-normal tracking-[-0.03em] text-balance";
+  "m-0 text-[clamp(34px,3.9vw,56px)] leading-[1.06] font-light tracking-[-0.03em] text-balance";
 
 export const leadClass = "m-0 text-lg leading-[1.65] text-pretty";
+
+/** Section container: same width and gutters everywhere. */
+export const container = "mx-auto w-full max-w-[1288px] px-6";

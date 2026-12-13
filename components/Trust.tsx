@@ -1,16 +1,15 @@
-import Image from "next/image";
 import { trust } from "@/content";
-import { Eyebrow, h2Class, leadClass } from "./ui";
+import { Eyebrow, container, h2Class, leadClass } from "./ui";
 
 export default function Trust() {
   const last = trust.principles.length - 1;
   return (
-    <section id="trust" aria-labelledby="trust-title" className="bg-white">
-      <div className="mx-auto max-w-[1288px] px-6 pb-[clamp(72px,8.34vw,120px)]">
-        <div className="flex flex-wrap gap-x-16 gap-y-12 border-t border-line pt-[clamp(56px,5.56vw,80px)]">
+    <section id="trust" aria-labelledby="trust-title" className="bg-ivory">
+      <div className={container}>
+        <div className="flex flex-wrap gap-x-16 gap-y-12 border-t border-line py-[clamp(80px,9vw,128px)]">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
             <Eyebrow reveal>{trust.eyebrow}</Eyebrow>
-            <h2 id="trust-title" data-reveal="" className={`${h2Class} text-navy`}>
+            <h2 id="trust-title" data-reveal="" className={`${h2Class} text-obsidian`}>
               {trust.title}
             </h2>
             <p data-reveal="" className={`${leadClass} max-w-[440px] text-body`}>
@@ -28,12 +27,12 @@ export default function Trust() {
               >
                 <span
                   aria-hidden="true"
-                  className="flex-[0_0_140px] text-[clamp(64px,6.12vw,88px)] leading-[0.9] font-light tracking-[-0.05em] text-navy"
+                  className="flex-[0_0_140px] text-[clamp(64px,6.12vw,88px)] leading-[0.9] font-light tracking-[-0.05em] text-teal tabular-nums"
                 >
                   {item.number}
                 </span>
                 <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-3">
-                  <h3 className="m-0 text-2xl leading-[1.25] font-medium tracking-[-0.015em] text-navy">
+                  <h3 className="m-0 text-2xl leading-[1.25] font-normal tracking-[-0.015em] text-obsidian">
                     {item.title}
                   </h3>
                   <p className="m-0 text-base leading-[1.6] text-pretty text-body">{item.body}</p>
@@ -41,22 +40,6 @@ export default function Trust() {
               </li>
             ))}
           </ol>
-        </div>
-      </div>
-
-      <div className="px-4 pb-[clamp(72px,8.34vw,120px)]">
-        <div
-          data-reveal=""
-          className="relative mx-auto h-[400px] max-w-[1408px] overflow-hidden rounded-3xl bg-panel"
-        >
-          <Image
-            src={trust.image.src}
-            width={trust.image.width}
-            height={trust.image.height}
-            alt={trust.image.alt}
-            sizes="(max-width: 1112px) 1080px, (min-width: 1440px) 1408px, calc(100vw - 32px)"
-            className="absolute inset-0 size-full object-cover"
-          />
         </div>
       </div>
     </section>

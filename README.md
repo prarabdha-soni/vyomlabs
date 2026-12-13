@@ -19,7 +19,7 @@ Other commands:
 | ---------------- | -------------------------------------------------------------------- |
 | `npm run build`  | Builds the static site into `out/`                                   |
 | `npm run lint`   | Runs ESLint                                                          |
-| `npm run images` | Re-creates the WebP images, social preview and favicons from `images/` |
+| `npm run images` | Makes the smaller image copies, social preview and favicons            |
 
 To preview the production build, serve the `out/` folder with any static file server.
 
@@ -34,8 +34,8 @@ The contact form posts to the URL in the `NEXT_PUBLIC_FORM_ENDPOINT` environment
 - **Words**: all copy lives in `content.ts`. Change text there without touching layout.
 - **Layout**: one component per section in `components/`, in page order: `Header`, `Hero`, `About`, `WhyItMatters`, `Approach`, `FocusAreas`, `Trust`, `Team` (hidden until `SHOW_TEAM` is true), `Partner`, `Contact`, `Footer`. `SiteShell` wraps every page with the header and footer, and `LegalPage` lays out `/privacy` and `/terms`.
 - **Motion**: `components/Motion.tsx` runs the scroll fade-ins, the stat count-up and the hero drift. Hover and press effects are CSS classes in `app/globals.css` (`.btn`, `.lift`, `.u-link`, `.arrow`). All motion turns off when the visitor's system asks for reduced motion.
-- **Colours**: theme tokens in `app/globals.css` (`navy`, `body`, `muted`, `soft`, `line`, `panel`, `on-navy`, `on-navy-muted`, `accent`), used as Tailwind classes such as `text-navy` or `bg-panel`.
-- **Images**: source JPEGs live in `images/`. After replacing one, run `npm run images`. To add a new image, list it in both `scripts/images.mjs` and `lib/image-loader.ts`. Team photos go in `public/images/team/` and are used as they are.
+- **Colours**: theme tokens in `app/globals.css`: the palette (`obsidian`, `teal`, `gold`, `ivory`) plus supporting tones (`surface`, `body`, `muted`, `mist`, `line`, `field`, `error`), used as Tailwind classes such as `bg-obsidian` or `text-mist`. Gold is only used for text on dark backgrounds; on ivory it's decoration only, because its contrast there is too low for text.
+- **Images**: the six scientific illustrations live in `public/images/vyom/` under their original file names. `npm run images` makes smaller copies of each (640, 960 and 1280 px wide; browsers pick the right one for the screen), plus the social preview image and favicons; run it after replacing an image. To add a new image, list it in both `scripts/images.mjs` and `lib/image-loader.ts`. Team photos go in `public/images/team/` and are used as they are.
 
 ## Deploy to Vercel
 

@@ -3,26 +3,20 @@
 @theme {
   --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Brand palette */
-  --color-navy: #0e2a5c;
-  --color-body: #2b4470;
-  --color-muted: #5a6d8f;
-  --color-soft: #6b7ea0;
-  --color-line: #e1e6ee;
-  --color-panel: #f3f5f9;
-  --color-on-navy: #c9d3e3;
-  --color-on-navy-muted: #9fb0cc;
-  --color-accent: #f5a524;
+  /* Vyom Labs palette */
+  --color-obsidian: #080d14;
+  --color-teal: #123b40;
+  --color-gold: #c9a66b;
+  --color-ivory: #f4f2ed;
 
-  /* Supporting tints from the design */
-  --color-outline: #c9d2e0; /* pill buttons, form fields */
-  --color-divider: #d6dde8; /* approach columns */
-  --color-rule: #dce2eb; /* footer rule */
-  --color-figure: #f1f4f8;
-  --color-link-hover: #2b4e9a; /* focus ring, approach icons */
-  --color-navy-hover: #1a3f7d; /* primary button hover */
-  --color-error: #b42318; /* form validation */
-  --color-field: #7a8aa6; /* form field borders: 3:1 against white and panel */
+  /* Supporting tones (contrast measured against ivory, teal and obsidian) */
+  --color-surface: #fbfaf7; /* cards and panels on ivory */
+  --color-body: #3e464d; /* body text on light: 8.6:1 on ivory */
+  --color-muted: #5d646b; /* secondary text on light: 5.4:1 on ivory */
+  --color-mist: #a7afb2; /* secondary text on dark: 5.5:1 on teal, 8.7:1 on obsidian */
+  --color-line: #dcd7cc; /* hairlines on light */
+  --color-field: #858b91; /* form field borders: 3:1 on white, surface and ivory */
+  --color-error: #b42318; /* form validation: 5.9:1 on ivory */
 
   --breakpoint-lg: 64rem; /* 1024px: desktop nav */
 }
@@ -41,7 +35,7 @@
   }
 
   body {
-    background: #ffffff;
+    background: var(--color-ivory);
     color: var(--color-body);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -49,17 +43,21 @@
   }
 
   a {
-    color: var(--color-navy);
+    color: inherit;
+  }
+
+  ::selection {
+    background: rgb(201 166 107 / 0.35);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-link-hover);
+    outline: 2px solid var(--color-teal);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
-  .on-navy :focus-visible {
-    outline-color: var(--color-accent);
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
   }
 }
 
@@ -68,7 +66,7 @@
  * opacity (colour and shadow changes fade in on pseudo-element layers).
  */
 @layer components {
-  /* Pill buttons */
+  /* Buttons: minimal, square-shouldered */
   .btn {
     position: relative;
     isolation: isolate;
@@ -76,12 +74,13 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 52px;
-    padding: 0 26px;
-    border-radius: 9999px;
-    font-size: 1rem;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 2px;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1;
+    letter-spacing: 0.01em;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -106,23 +105,41 @@
   .btn:disabled::before {
     opacity: 0;
   }
-  .btn-primary,
-  .btn-primary:hover {
-    background-color: var(--color-navy);
-    color: #ffffff;
+  /* Primary on dark: ivory, warming to gold */
+  .btn-ivory {
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
   }
-  .btn-primary::before {
-    background-color: var(--color-navy-hover);
+  .btn-ivory::before {
+    background-color: var(--color-gold);
   }
-  .btn-outline,
-  .btn-outline:hover {
-    border: 1px solid var(--color-outline);
-    background-color: #ffffff;
-    color: var(--color-navy);
+  /* Primary on light: obsidian, deepening to teal */
+  .btn-obsidian {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
   }
-  .btn-outline::before {
+  .btn-obsidian::before {
+    background-color: var(--color-teal);
+  }
+  /* Secondary on dark: hairline outline */
+  .btn-ghost {
+    border: 1px solid rgb(244 242 237 / 0.35);
+    color: var(--color-ivory);
+  }
+  .btn-ghost::before {
     inset: -1px;
-    border: 1px solid var(--color-navy);
+    border: 1px solid var(--color-ivory);
+    background-color: rgb(244 242 237 / 0.06);
+  }
+  /* Secondary on light: hairline outline */
+  .btn-line {
+    border: 1px solid rgb(8 13 20 / 0.25);
+    color: var(--color-obsidian);
+  }
+  .btn-line::before {
+    inset: -1px;
+    border: 1px solid var(--color-obsidian);
+    background-color: rgb(8 13 20 / 0.04);
   }
 
   /* Arrow icons nudge right when their link or button is hovered. */
@@ -152,7 +169,7 @@
     transform: scaleX(1);
   }
 
-  /* Cards lift 2px with a soft shadow. */
+  /* Cards lift 2px with a soft shadow; their images ease in slightly. */
   .lift {
     position: relative;
     isolation: isolate;
@@ -163,7 +180,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    box-shadow: 0 18px 36px -20px rgb(14 42 92 / 0.38);
+    box-shadow: 0 22px 44px -26px rgb(8 13 20 / 0.4);
     opacity: 0;
     pointer-events: none;
     transition: opacity 200ms ease-out;
@@ -174,13 +191,16 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-color: rgb(255 255 255 / 0.04);
+    background-color: rgb(244 242 237 / 0.05);
     opacity: 0;
     pointer-events: none;
     transition: opacity 200ms ease-out;
   }
   .lift-dark::after {
-    box-shadow: 0 20px 40px -20px rgb(3 10 24 / 0.75);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  }
+  .zoom {
+    transition: transform 200ms ease-out;
   }
 
   /* Makes a card's main link cover the whole card. */
@@ -206,6 +226,9 @@
     .lift:hover {
       transform: translateY(-2px);
     }
+    .lift:hover .zoom {
+      transform: scale(1.03);
+    }
     a:hover .arrow,
     button:hover:not(:disabled) .arrow {
       transform: translateX(3px);
@@ -216,6 +239,50 @@
     .btn:active:not(:disabled) {
       transform: scale(0.97);
     }
+  }
+
+  /* Hero: shade over the image so the text stays readable. */
+  .hero-shade {
+    /* Phones and tablets: only blends the top edge into the text area above. */
+    background: linear-gradient(180deg, var(--color-obsidian) 0%, rgb(8 13 20 / 0) 26%);
+  }
+  @media (min-width: 64rem) {
+    .hero-shade {
+      background:
+        linear-gradient(180deg, rgb(8 13 20 / 0.7) 0%, rgb(8 13 20 / 0) 26%),
+        linear-gradient(
+          90deg,
+          var(--color-obsidian) 0%,
+          rgb(8 13 20 / 0.92) 30%,
+          rgb(8 13 20 / 0.45) 52%,
+          rgb(8 13 20 / 0) 72%
+        ),
+        linear-gradient(0deg, rgb(8 13 20 / 0.55) 0%, rgb(8 13 20 / 0) 22%);
+    }
+  }
+}
+
+/* Hero entrance: text rises in, image settles. Only with motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  .hero-settle {
+    animation: hero-settle 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.05);
   }
 }
 
@@ -250,6 +317,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;

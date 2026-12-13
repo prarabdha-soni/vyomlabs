@@ -10,7 +10,7 @@ export default function SiteShell({ home = false, children }: { home?: boolean; 
     <div id="top">
       <a
         href="#main"
-        className="sr-only z-[60] rounded-full bg-navy px-5 py-3 text-base font-medium text-white no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[60] rounded-[2px] bg-ivory px-5 py-3 text-base font-medium text-obsidian no-underline focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         {nav.skipLink}
       </a>
