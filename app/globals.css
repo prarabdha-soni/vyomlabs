@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Brand palette */
+  --color-navy: #0e2a5c;
+  --color-body: #2b4470;
+  --color-muted: #5a6d8f;
+  --color-soft: #6b7ea0;
+  --color-line: #e1e6ee;
+  --color-panel: #f3f5f9;
+  --color-on-navy: #c9d3e3;
+  --color-on-navy-muted: #9fb0cc;
+  --color-accent: #f5a524;
+
+  /* Supporting tints from the design */
+  --color-outline: #c9d2e0; /* pill buttons */
+  --color-divider: #d6dde8; /* platform columns */
+  --color-rule: #dce2eb; /* footer rule */
+  --color-table-head: #f7f9fc;
+  --color-figure: #f1f4f8;
+  --color-link-hover: #2b4e9a; /* also platform icons */
+
+  --breakpoint-lg: 64rem; /* 1024px: desktop nav */
+}
+
+@layer base {
+  html {
+    /* Anchor targets land below the sticky header. */
+    scroll-padding-top: 104px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link-hover);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+/* Focus table: rounded box, no rule under the last row. */
+.vy-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.vy-table tbody tr:last-child th,
+.vy-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Scroll fade-in. The attribute is set by <RevealObserver /> only for
+   elements that start below the fold, so content is visible without JS. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
