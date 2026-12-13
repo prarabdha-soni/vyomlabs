@@ -1,64 +1,78 @@
 // All words on the site live in this file. Edit copy here; layout lives in /components.
+// Every placeholder below is marked TODO and listed in PLACEHOLDERS.md.
 
-// TODO: replace with the real contact address before launch.
+// TODO: replace with the real contact address.
 export const CONTACT_EMAIL = "[CONTACT EMAIL]";
-// TODO: replace with the city Vyom is based in.
+// TODO: replace with the city Vyom Labs is based in.
 export const CITY = "[City]";
-// Production URL, used for the canonical link, sitemap and social previews.
-// Update this if the site moves to a custom domain.
+// TODO: update if the site moves to a custom domain (used for the canonical link, sitemap and social previews).
 export const SITE_URL = "https://vyomlabs.vercel.app";
+// TODO: registered company details, shown in the footer.
+export const LEGAL_NAME = "[Legal company name]";
+export const CIN = "[CIN]";
+export const REGISTERED_ADDRESS = "[Registered office address]";
+// TODO: company LinkedIn page, e.g. "https://www.linkedin.com/company/your-page". The footer icon appears once this is a full https:// URL.
+export const LINKEDIN_URL = "[LINKEDIN URL]";
+// TODO: set NEXT_PUBLIC_FORM_ENDPOINT (for example a Formspree form URL) in .env.local and in Vercel.
+// Until it is set, the contact section shows the email address instead of the form.
+export const FORM_ENDPOINT = (process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "").trim();
+// TODO: fill in the `team` entries further down, then set this to true to show the Team section and its nav link.
+export const SHOW_TEAM: boolean = false;
 
 export const site = {
-  name: "Vyom",
-  title: "Vyom — Patient data and trials for South Asian metabolic health",
+  name: "Vyom Labs",
+  title: "Vyom Labs — Advancing medicine with data and AI",
   description:
-    "Vyom is building a consented, long-term record of South Asian metabolic health and turning it into insights and faster trials for the companies making medicines for diabetes, fatty liver and muscle loss.",
+    "Vyom Labs brings together clinical data, AI and partner hospitals to help develop better treatments for metabolic disease.",
   ogImageAlt: "Illustrative render of a small-molecule drug scaffold",
 };
 
 export const nav = {
-  homeLabel: "Vyom home",
+  homeLabel: "Vyom Labs home",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   skipLink: "Skip to content",
   links: [
-    { label: "Science", href: "#science" },
-    { label: "Platform", href: "#platform" },
+    { label: "About", href: "#about" },
+    { label: "Approach", href: "#approach" },
     { label: "Focus areas", href: "#focus" },
-    { label: "Data & trust", href: "#data" },
+    { label: "Trust", href: "#trust" },
+    ...(SHOW_TEAM ? [{ label: "Team", href: "#team" }] : []),
     { label: "Careers", href: "#partner" },
   ],
-  cta: { label: "Partner with us", href: "#partner" },
+  cta: { label: "Contact us", href: "#contact" },
 };
 
 export const hero = {
-  eyebrow: "Patient data & trial platform · India",
-  titleLines: ["Medicine’s missing", "quarter of humanity."],
-  primaryCta: { label: "Partner with us", href: "#partner" },
-  secondaryCta: { label: "Explore the science", href: "#science" },
+  titleLines: ["Advancing medicine", "with data and AI."],
+  subline: site.description,
+  primaryCta: { label: "Contact us", href: "#contact" },
+  secondaryCta: { label: "Our approach", href: "#approach" },
   image: {
     src: "/images/hero-molecule",
     width: 1800,
     height: 1350,
     alt: "Illustrative render of a small-molecule drug scaffold",
   },
-  missionLabel: "Our mission",
-  mission: "Vyom is building a consented, long-term record of South Asian metabolic health",
-  missionMuted:
-    "and turning it into insights and faster trials for the companies making medicines for diabetes, fatty liver and muscle loss.",
 };
 
-export const problem = {
-  eyebrow: "The problem",
-  title: "Diabetes looks different in South Asian bodies.",
-  body: "South Asians tend to develop type 2 diabetes younger and at a lower body weight, with less muscle and more liver fat. Yet they are barely present in the data that today’s medicines are built on.",
+export const about = {
+  eyebrow: "About",
+  statement: "Better medicine starts with better evidence.",
+  statementMuted:
+    "We work with hospitals, researchers and life-science companies to turn real-world clinical data into insight that improves how treatments are developed.",
+};
+
+export const why = {
+  eyebrow: "Why it matters",
+  title: "Medicine is only as good as its data.",
+  body: "Many people are underrepresented in the research behind today’s treatments, and diseases like diabetes can look very different from one population to the next. More representative data leads to better care for everyone.",
   image: {
     src: "/images/islet",
     width: 1600,
     height: 1200,
     alt: "Illustrative render of a pancreatic islet, a cluster of insulin-producing cells",
   },
-  caption: "Pancreatic islet, the cluster of cells that makes insulin · illustrative render",
   stats: [
     {
       value: "101M",
@@ -83,95 +97,83 @@ export const problem = {
   ],
 };
 
-export const platform = {
-  eyebrow: "Our platform",
-  title: "One platform: patients, data and trials.",
-  body: "Hospitals contribute consented data, our AI turns it into answers, and drug companies use those answers to design better medicines and run faster trials.",
+export const approach = {
+  eyebrow: "Our approach",
+  title: "From clinical data to better decisions.",
+  body: "Three capabilities, built to work together.",
   cta: { label: "Work with us", href: "#partner" },
-  products: [
+  pillars: [
     {
       number: "01",
       icon: "network",
-      name: "Vyom Atlas",
-      tag: "Patient data network",
-      body: "Consented records from partner hospitals in India — lab results, liver scans, genetics and outcomes — followed over years.",
-      meta: "Labs · Imaging · Genetics · Outcomes",
+      title: "Real-world data",
+      body: "Long-term clinical records from partner hospitals, collected with consent and protected by design.",
     },
     {
       number: "02",
       icon: "chart",
-      name: "Vyom Insights",
-      tag: "AI on real patients",
-      body: "Models that find what drives disease in South Asian patients, and real-world studies showing how existing medicines work in them.",
-      meta: "Real-world evidence · Targets · Subgroups",
+      title: "AI and analytics",
+      body: "Models that turn complex clinical data into clear, reliable insight for research teams.",
     },
     {
       number: "03",
       icon: "monitor",
-      name: "Vyom Trials",
-      tag: "Trial network",
-      body: "Faster studies at partner hospitals: matching the right patients, running trial sites and collecting data to global standards.",
-      meta: "Patient matching · Site network · Phase 2–3",
+      title: "Clinical research",
+      body: "Studies and trials at partner hospitals, from patient matching to data collection, run to global standards.",
     },
   ] as const,
 };
 
 export const focus = {
   eyebrow: "Focus areas",
-  title: "Where we’re starting.",
-  body: "Three areas where South Asian patients differ most, and where drug companies most need better data.",
+  title: "Where we focus first.",
+  body: "We start with metabolic disease, where better data can make the biggest difference.",
   image: {
     src: "/images/liver-cells",
     width: 2400,
     height: 800,
     alt: "Illustrative render of liver cells storing droplets of fat",
   },
-  caption: "Liver cells storing fat · illustrative render",
-  columns: ["Area", "What we measure", "What partners get", "Status"],
-  rows: [
+  areas: [
     {
-      area: "Lean type 2 diabetes",
-      organ: "Pancreas · beta cells",
-      measure: "Insulin secretion, blood sugar and body composition, followed over years.",
-      partners: "Patient subgroups and drug-response data for people with diabetes at a normal weight.",
-      status: "Pilot planned",
+      title: "Diabetes",
+      body: "How type 2 diabetes develops and progresses, including in people at a normal weight.",
     },
     {
-      area: "Fatty liver (MASLD / MASH)",
-      organ: "Liver · fat and inflammation",
-      measure: "Liver fat and stiffness scans, liver enzymes and outcomes.",
-      partners: "Trial-ready patient groups, including lean patients with fatty liver.",
-      status: "Pilot planned",
+      title: "Liver health",
+      body: "Fatty liver disease (MASLD and MASH), from early detection to treatment response.",
     },
     {
-      area: "Muscle and metabolism",
-      organ: "Muscle · strength and mass",
-      measure: "Muscle mass and grip strength, including during weight-loss treatment.",
-      partners: "Muscle-loss data for the new generation of obesity medicines.",
-      status: "Pilot planned",
+      title: "Muscle and metabolism",
+      body: "How metabolic treatments, including new obesity medicines, affect muscle and strength.",
     },
   ],
 };
 
-export const data = {
-  eyebrow: "Data & trust",
-  title: "Patient trust is the foundation.",
-  body: "The Atlas only works if patients and hospitals trust it. These rules come before any model or molecule.",
+export const trust = {
+  eyebrow: "Trust",
+  title: "Responsible by design.",
+  body: "Patient data is a privilege. These principles guide everything we do.",
   principles: [
     {
       number: "01",
       title: "Consent first",
-      body: "Patients choose to join, see how their data is used and can withdraw at any time, in line with India’s Digital Personal Data Protection Act, 2023.",
+      body: "Patients choose to take part, know how their data is used, and can withdraw at any time.",
     },
     {
       number: "02",
-      title: "Data stays in the hospital",
-      body: "Models travel to the data. Identifiable records never leave the partner hospital.",
+      title: "Privacy by design",
+      body: "Data is de-identified before analysis and stays within partner hospitals wherever possible.",
     },
     {
       number: "03",
-      title: "Independent review",
-      body: "Every study is approved by a registered ethics committee before it begins.",
+      title: "Security",
+      body: "Encryption, strict access controls and audit trails protect every record.",
+    },
+    {
+      number: "04",
+      title: "Independent oversight",
+      body: "Our studies are reviewed and approved by independent ethics committees.",
     },
   ],
   image: {
@@ -180,52 +182,144 @@ export const data = {
     height: 900,
     alt: "Illustrative render of a DNA double helix inside a cloud of data points",
   },
-  caption: "Genome and patient data · illustrative render",
 };
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  background: string;
+  /** Path under /public, e.g. "/images/team/jane-doe.jpg" (square or 4:5 works best). */
+  photo?: string;
+  /** Full https:// LinkedIn profile URL. */
+  linkedin?: string;
+};
+
+export const teamSection = {
+  eyebrow: "Team",
+  title: "The people behind Vyom Labs.",
+  body: "Clinicians, scientists and engineers working together.",
+  linkedinLabel: "LinkedIn",
+};
+
+// TODO: replace these placeholder entries with real people, then set SHOW_TEAM (top of this file) to true.
+export const team: TeamMember[] = [
+  { name: "[Full name]", role: "[Role]", background: "[One-line background]", photo: "", linkedin: "" },
+  { name: "[Full name]", role: "[Role]", background: "[One-line background]", photo: "", linkedin: "" },
+  { name: "[Full name]", role: "[Role]", background: "[One-line background]", photo: "", linkedin: "" },
+];
 
 export const partner = {
   eyebrow: "Work with us",
-  title: "Build it with us.",
-  body: "We are bringing on our first partners: hospitals for the Atlas, drug companies for studies and trials, and people to build the platform.",
+  title: "Let’s build better medicine together.",
   cards: [
     {
-      audience: "Hospitals & clinicians",
-      title: "Join the Atlas network",
-      body: "Run studies with your patients, with governance and control of the data staying with your hospital.",
-      cta: "Become a partner site",
-      subject: "Hospital partnership",
+      title: "Hospitals and clinicians",
+      body: "Join our research network and help shape better care.",
+      cta: "Become a partner",
+      topic: "Hospital partnership",
     },
     {
-      audience: "Pharma & biotech",
-      title: "Get South Asian insights",
-      body: "Real-world studies, patient subgroups and trial recruitment for diabetes, fatty liver and obesity programmes.",
-      cta: "Start a study",
-      subject: "Study enquiry",
+      title: "Life-science companies",
+      body: "Work with us on real-world evidence, research and clinical studies.",
+      cta: "Start a conversation",
+      topic: "Research collaboration",
     },
     {
-      audience: "Scientists & engineers",
-      title: "Help build Vyom",
-      body: "Data scientists, clinicians and engineers who want to build medicine’s missing dataset.",
-      cta: "See open roles",
-      subject: "Careers",
+      title: "Careers",
+      body: "We’re looking for scientists, clinicians and engineers who want to make an impact.",
+      cta: "Get in touch",
+      topic: "Careers",
     },
   ],
+};
+
+export const contact = {
+  eyebrow: "Contact",
+  title: "Get in touch.",
+  body: "Tell us a little about you and we’ll get back to you shortly.",
+  emailLabel: "Email",
+  locationLabel: "Location",
+  location: `${CITY}, India`,
+  fallbackLabel: "Email us",
+  form: {
+    name: "Name",
+    email: "Email",
+    organisation: "Organisation (optional)",
+    topic: "Topic",
+    topicPlaceholder: "Choose a topic",
+    topics: ["Hospital partnership", "Research collaboration", "Careers", "Other"],
+    message: "Message",
+    consentBefore: "I agree to Vyom Labs using these details to respond to my enquiry, as described in the ",
+    consentLink: "privacy policy",
+    consentAfter: ".",
+    submit: "Send message",
+    sending: "Sending…",
+    honeypot: "Leave this field empty",
+    subjectPrefix: "Website enquiry",
+    errors: {
+      name: "Please enter your name.",
+      email: "Please enter a valid email address.",
+      topic: "Please choose a topic.",
+      message: "Please enter a message.",
+      consent: "Please agree to the privacy policy so we can reply.",
+    },
+    failure: "Sorry, your message couldn’t be sent. Please try again, or email us at",
+    successTitle: "Thank you.",
+    successBody: "Your message has been sent. We’ll get back to you shortly.",
+  },
 };
 
 export const footer = {
-  tagline: "The patient data and trial platform for South Asian metabolic health.",
-  links: [
-    { label: "Science", href: "#science" },
-    { label: "Platform", href: "#platform" },
-    { label: "Focus areas", href: "#focus" },
-    { label: "Careers", href: "#partner" },
+  tagline: "Advancing medicine with data and AI.",
+  navLabel: "Footer",
+  linkedinLabel: "Vyom Labs on LinkedIn",
+  cinLabel: "CIN",
+  addressLabel: "Registered office",
+  legalLinks: [
+    { label: "Privacy policy", href: "/privacy" },
+    { label: "Terms of use", href: "/terms" },
   ],
-  company: "Vyom",
-  location: `${CITY}, India`,
-  copyright: "© 2026 Vyom",
-  note: "Figures on this page are illustrative renders.",
+  copyright: "© 2026 Vyom Labs. All rights reserved.",
 };
 
-export function mailto(subject: string) {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+// Legal pages: headings only. The body text must be written with a lawyer.
+export const legal = {
+  placeholder: "[To be written with a lawyer]",
+  privacy: {
+    title: "Privacy policy",
+    description: "Privacy policy for the Vyom Labs website.",
+    sections: [
+      "Who we are",
+      "Information we collect",
+      "How we use your information",
+      "Sharing your information",
+      "How long we keep your information",
+      "How we protect your information",
+      "Your rights",
+      "Cookies",
+      "Changes to this policy",
+      "Contact us",
+    ],
+  },
+  terms: {
+    title: "Terms of use",
+    description: "Terms of use for the Vyom Labs website.",
+    sections: [
+      "About these terms",
+      "Using this website",
+      "Intellectual property",
+      "Links to other websites",
+      "Disclaimer",
+      "Limitation of liability",
+      "Governing law",
+      "Changes to these terms",
+      "Contact us",
+    ],
+  },
+};
+
+export function mailtoHref(subject?: string) {
+  return subject
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`
+    : `mailto:${CONTACT_EMAIL}`;
 }

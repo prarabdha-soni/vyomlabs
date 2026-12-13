@@ -13,7 +13,7 @@ const figtree = Figtree({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: site.title,
+  title: { default: site.title, template: `%s — ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -38,7 +38,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={figtree.variable}>
+    // data-scroll-behavior: in-page anchors scroll smoothly, page-to-page navigation jumps.
+    <html lang="en" className={figtree.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

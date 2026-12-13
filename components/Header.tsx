@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { nav } from "@/content";
-import { ArrowIcon, LogoMark, Wordmark } from "./ui";
+import { ArrowIcon, HashLink, Logo } from "./ui";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -18,7 +18,7 @@ function lockScroll(lock: boolean) {
   }
 }
 
-export default function Header() {
+export default function Header({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -64,60 +64,63 @@ export default function Header() {
     };
   }, [open, close]);
 
-  // Menu links: release the scroll lock before scrolling to the section.
-  const onMenuLink = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
+  // Menu links: release the scroll lock first. On the home page, scroll to the
+  // section ourselves; on other pages, let the link navigate to the home page.
+  const onMenuLink = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
     lockScroll(false);
     setOpen(false);
+    if (!home) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    e.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    history.pushState(null, "", href);
+    history.pushState(null, "", hash);
   };
 
   const solid = scrolled || open;
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
-        solid ? "bg-white shadow-[0_1px_0_var(--color-line)]" : "bg-transparent shadow-[0_1px_0_transparent]"
-      }`}
-    >
+    <header className="sticky top-0 z-50">
+      {/* Background layer fades in, so only opacity animates. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-white shadow-[0_1px_0_var(--color-line)] transition-opacity duration-200 ${
+          solid ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <nav
         aria-label="Primary"
         className="mx-auto flex max-w-[1288px] items-center justify-between gap-x-10 gap-y-3 px-6 py-7"
       >
-        <a
-          href="#top"
+        <HashLink
+          home={home}
+          hash="#top"
           aria-label={nav.homeLabel}
-          className="flex min-h-11 items-center gap-3 text-navy no-underline"
+          className="flex min-h-11 items-center gap-3 no-underline"
         >
-          <LogoMark />
-          <Wordmark />
-        </a>
+          <Logo />
+        </HashLink>
 
         {/* Desktop links */}
         <div className="hidden items-center gap-10 lg:flex">
           <ul className="m-0 flex list-none items-center gap-8 p-0" role="list">
             {nav.links.map((link) => (
               <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="text-base font-medium text-navy no-underline transition-colors hover:text-link-hover"
+                <HashLink
+                  home={home}
+                  hash={link.href}
+                  className="u-link text-base font-medium text-navy no-underline"
                 >
                   {link.label}
-                </a>
+                </HashLink>
               </li>
             ))}
           </ul>
-          <a
-            href={nav.cta.href}
-            className="inline-flex h-12 items-center gap-2.5 rounded-full bg-navy px-6 text-base font-medium text-white no-underline transition-colors hover:bg-[#163a78] hover:text-white"
-          >
+          <HashLink home={home} hash={nav.cta.href} className="btn btn-primary h-12 px-6">
             {nav.cta.label}
             <ArrowIcon />
-          </a>
+          </HashLink>
         </div>
 
         {/* Mobile menu button */}
@@ -128,7 +131,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-outline bg-white p-0 text-navy lg:hidden"
+          className="btn btn-outline size-12 p-0 lg:hidden"
         >
           <svg
             width="20"
@@ -156,30 +159,32 @@ export default function Header() {
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-104px)] overflow-y-auto border-b border-line bg-white lg:hidden"
+        className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-104px)] overflow-y-auto border-b border-line bg-white lg:hidden"
       >
         <div className="mx-auto max-w-[1288px] px-6 pt-2 pb-8">
           <ul className="m-0 list-none p-0" role="list">
             {nav.links.map((link) => (
               <li key={link.label} className="border-b border-line">
-                <a
-                  href={link.href}
+                <HashLink
+                  home={home}
+                  hash={link.href}
                   onClick={(e) => onMenuLink(e, link.href)}
-                  className="flex min-h-14 items-center text-xl text-navy no-underline hover:text-link-hover"
+                  className="flex min-h-14 items-center text-xl text-navy no-underline"
                 >
                   {link.label}
-                </a>
+                </HashLink>
               </li>
             ))}
           </ul>
-          <a
-            href={nav.cta.href}
+          <HashLink
+            home={home}
+            hash={nav.cta.href}
             onClick={(e) => onMenuLink(e, nav.cta.href)}
-            className="mt-6 flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-navy px-[26px] text-base font-medium text-white no-underline hover:text-white"
+            className="btn btn-primary mt-6 flex w-full"
           >
             {nav.cta.label}
             <ArrowIcon />
-          </a>
+          </HashLink>
         </div>
       </div>
     </header>

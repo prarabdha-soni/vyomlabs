@@ -15,12 +15,14 @@
   --color-accent: #f5a524;
 
   /* Supporting tints from the design */
-  --color-outline: #c9d2e0; /* pill buttons */
-  --color-divider: #d6dde8; /* platform columns */
+  --color-outline: #c9d2e0; /* pill buttons, form fields */
+  --color-divider: #d6dde8; /* approach columns */
   --color-rule: #dce2eb; /* footer rule */
-  --color-table-head: #f7f9fc;
   --color-figure: #f1f4f8;
-  --color-link-hover: #2b4e9a; /* also platform icons */
+  --color-link-hover: #2b4e9a; /* focus ring, approach icons */
+  --color-navy-hover: #1a3f7d; /* primary button hover */
+  --color-error: #b42318; /* form validation */
+  --color-field: #7a8aa6; /* form field borders: 3:1 against white and panel */
 
   --breakpoint-lg: 64rem; /* 1024px: desktop nav */
 }
@@ -61,33 +63,195 @@
   }
 }
 
-/* Focus table: rounded box, no rule under the last row. */
-.vy-table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-.vy-table tbody tr:last-child th,
-.vy-table tbody tr:last-child td {
-  border-bottom: none;
+/*
+ * Interaction styles. Hover and press only ever animate transform and
+ * opacity (colour and shadow changes fade in on pseudo-element layers).
+ */
+@layer components {
+  /* Pill buttons */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 180ms ease-out;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+  .btn:hover::before {
+    opacity: 1;
+  }
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.75;
+  }
+  .btn:disabled::before {
+    opacity: 0;
+  }
+  .btn-primary,
+  .btn-primary:hover {
+    background-color: var(--color-navy);
+    color: #ffffff;
+  }
+  .btn-primary::before {
+    background-color: var(--color-navy-hover);
+  }
+  .btn-outline,
+  .btn-outline:hover {
+    border: 1px solid var(--color-outline);
+    background-color: #ffffff;
+    color: var(--color-navy);
+  }
+  .btn-outline::before {
+    inset: -1px;
+    border: 1px solid var(--color-navy);
+  }
+
+  /* Arrow icons nudge right when their link or button is hovered. */
+  .arrow {
+    flex-shrink: 0;
+    transition: transform 180ms ease-out;
+  }
+
+  /* Text links: an underline that draws in from the left. */
+  .u-link {
+    position: relative;
+  }
+  .u-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+  a:hover .u-link::after,
+  a.u-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Cards lift 2px with a soft shadow. */
+  .lift {
+    position: relative;
+    isolation: isolate;
+    transition: transform 200ms ease-out;
+  }
+  .lift::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 18px 36px -20px rgb(14 42 92 / 0.38);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  .lift-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: rgb(255 255 255 / 0.04);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  .lift-dark::after {
+    box-shadow: 0 20px 40px -20px rgb(3 10 24 / 0.75);
+  }
+
+  /* Makes a card's main link cover the whole card. */
+  .stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .menu-in {
+    animation: menu-in 180ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .lift:hover::after,
+    .lift-dark:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lift:hover {
+      transform: translateY(-2px);
+    }
+    a:hover .arrow,
+    button:hover:not(:disabled) .arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
 }
 
-/* Scroll fade-in. The attribute is set by <RevealObserver /> only for
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Scroll fade-in with stagger. <Motion /> sets data-reveal="hidden" only on
    elements that start below the fold, so content is visible without JS. */
 [data-reveal="hidden"] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
 }
 [data-reveal="shown"] {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s ease-out,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 650ms ease-out var(--reveal-delay, 0ms),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
 }
+
+/* All motion off for people who ask for less. */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

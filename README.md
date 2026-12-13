@@ -1,6 +1,6 @@
-# Vyom website
+# Vyom Labs website
 
-The one-page marketing site for Vyom, built with Next.js (App Router), TypeScript and Tailwind CSS, and exported as a fully static site.
+The Vyom Labs marketing site: a one-page home page plus `/privacy` and `/terms`, built with Next.js (App Router), TypeScript and Tailwind CSS, and exported as a fully static site.
 
 ## Run it locally
 
@@ -25,30 +25,27 @@ To preview the production build, serve the `out/` folder with any static file se
 
 ## Before launch
 
-Open `content.ts` and fill in the three placeholders at the top:
+[PLACEHOLDERS.md](PLACEHOLDERS.md) lists every placeholder still to fill in: email, city, domain, legal name, CIN, registered address, LinkedIn URL, the contact form endpoint and the team. Each one is marked `TODO` in `content.ts`.
 
-- `CONTACT_EMAIL`: used by the footer and by the three "Work with us" cards. Each card opens an email with its own subject line.
-- `CITY`: shown in the footer.
-- `SITE_URL`: your full domain, such as `https://example.com`. It is used for the canonical link, `sitemap.xml`, `robots.txt` and social previews. Until you set it, those fall back to `http://localhost:3000`.
+The contact form posts to the URL in the `NEXT_PUBLIC_FORM_ENDPOINT` environment variable (see `.env.example`). Until it is set, the contact section shows the email address instead of the form.
 
 ## Editing
 
 - **Words**: all copy lives in `content.ts`. Change text there without touching layout.
-- **Layout**: one component per section in `components/`, in page order: `Header`, `Hero`, `Problem`, `Platform`, `FocusAreas`, `DataTrust`, `Partner`, `Footer`.
+- **Layout**: one component per section in `components/`, in page order: `Header`, `Hero`, `About`, `WhyItMatters`, `Approach`, `FocusAreas`, `Trust`, `Team` (hidden until `SHOW_TEAM` is true), `Partner`, `Contact`, `Footer`. `SiteShell` wraps every page with the header and footer, and `LegalPage` lays out `/privacy` and `/terms`.
+- **Motion**: `components/Motion.tsx` runs the scroll fade-ins, the stat count-up and the hero drift. Hover and press effects are CSS classes in `app/globals.css` (`.btn`, `.lift`, `.u-link`, `.arrow`). All motion turns off when the visitor's system asks for reduced motion.
 - **Colours**: theme tokens in `app/globals.css` (`navy`, `body`, `muted`, `soft`, `line`, `panel`, `on-navy`, `on-navy-muted`, `accent`), used as Tailwind classes such as `text-navy` or `bg-panel`.
-- **Images**: source JPEGs live in `images/`. After replacing one, run `npm run images`. To add a new image, list it in both `scripts/images.mjs` and `lib/image-loader.ts`.
+- **Images**: source JPEGs live in `images/`. After replacing one, run `npm run images`. To add a new image, list it in both `scripts/images.mjs` and `lib/image-loader.ts`. Team photos go in `public/images/team/` and are used as they are.
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub, GitLab or Bitbucket repository.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Keep the detected defaults: framework **Next.js**, build command `npm run build`. Because `next.config.ts` sets `output: "export"`, Vercel serves the static `out/` folder.
+The GitHub repository is connected to Vercel, so every push to `main` deploys automatically.
+
+To set it up again from scratch:
+
+1. In Vercel, choose **Add New → Project** and import the repository.
+2. Keep the detected defaults: framework **Next.js**, build command `npm run build`. Because `next.config.ts` sets `output: "export"`, Vercel serves the static site.
+3. Add `NEXT_PUBLIC_FORM_ENDPOINT` under **Settings → Environment Variables** to turn on the contact form.
 4. Deploy, then add your domain under **Settings → Domains** and set `SITE_URL` in `content.ts` to match.
 
-Or deploy from the terminal with the Vercel CLI:
-
-```bash
-npx vercel
-```
-
-Because the site is plain static files, any static host works as well (Netlify, Cloudflare Pages, S3 and others): upload the contents of `out/`.
+Because the site is plain static files, any static host works as well (Netlify, Cloudflare Pages, S3 and others): upload the contents of `out/`. The host needs to serve `privacy.html` at `/privacy` and `terms.html` at `/terms` (Vercel and Netlify do this by default).
