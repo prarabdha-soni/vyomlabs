@@ -4,8 +4,9 @@
 export const CONTACT_EMAIL = "[CONTACT EMAIL]";
 // TODO: replace with the city Vyom is based in.
 export const CITY = "[City]";
-// TODO: replace with the production URL, e.g. "https://vyom.health" (used for SEO, sitemap and social previews).
-export const SITE_URL = "[YOUR DOMAIN]";
+// Production URL, used for the canonical link, sitemap and social previews.
+// Update this if the site moves to a custom domain.
+export const SITE_URL = "https://vyomlabs.vercel.app";
 
 export const site = {
   name: "Vyom",
