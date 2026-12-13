@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="bg-ivory">
       <div className={container}>
-        <div className="flex flex-wrap gap-x-12 gap-y-6 py-[clamp(80px,9vw,128px)]">
+        <div className="flex flex-wrap gap-x-12 gap-y-6 py-[clamp(64px,9vw,128px)]">
           <div className="flex-[0_1_360px] self-start pt-3">
             <Eyebrow as="h2" id="about-title" reveal>
               {about.eyebrow}

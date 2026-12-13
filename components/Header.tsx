@@ -5,6 +5,8 @@ import { nav } from "@/content";
 import { ArrowIcon, HashLink, Logo } from "./ui";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
+/** A section counts as "in view" while it crosses this band: from just below the header to 40% down the screen. */
+const SPY_MARGIN = "-120px 0px -60% 0px";
 
 function lockScroll(lock: boolean) {
   const root = document.documentElement;
@@ -21,6 +23,7 @@ function lockScroll(lock: boolean) {
 export default function Header({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -31,6 +34,30 @@ export default function Header({ home }: { home: boolean }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // On the home page, mark the nav link for the section in view (aria-current="location").
+  // Nothing is marked over the hero, over sections without a link, or on other pages.
+  useEffect(() => {
+    if (!home || !("IntersectionObserver" in window)) return;
+    const inView = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const hash = `#${entry.target.id}`;
+          if (entry.isIntersecting) inView.add(hash);
+          else inView.delete(hash);
+        }
+        // nav.links is in page order, so the first match is the section nearest the top.
+        setActive(nav.links.find((link) => inView.has(link.href))?.href ?? null);
+      },
+      { rootMargin: SPY_MARGIN },
+    );
+    for (const link of nav.links) {
+      const section = document.querySelector(link.href);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [home]);
 
   const close = useCallback((returnFocus = false) => {
     setOpen(false);
@@ -111,6 +138,7 @@ export default function Header({ home }: { home: boolean }) {
                 <HashLink
                   home={home}
                   hash={link.href}
+                  aria-current={active === link.href ? "location" : undefined}
                   className="u-link text-[15px] font-medium tracking-[0.01em] text-ivory no-underline"
                 >
                   {link.label}
@@ -169,8 +197,9 @@ export default function Header({ home }: { home: boolean }) {
                 <HashLink
                   home={home}
                   hash={link.href}
+                  aria-current={active === link.href ? "location" : undefined}
                   onClick={(e) => onMenuLink(e, link.href)}
-                  className="flex min-h-14 items-center text-xl font-light text-ivory no-underline"
+                  className="flex min-h-14 items-center text-xl font-light text-ivory no-underline aria-[current=location]:text-gold"
                 >
                   {link.label}
                 </HashLink>

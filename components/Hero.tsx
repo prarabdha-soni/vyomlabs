@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { hero } from "@/content";
+import { focus, hero } from "@/content";
 import { ArrowIcon, container } from "./ui";
 
 /** Entrance stagger for the hero text (see .hero-in in globals.css). */
@@ -20,15 +20,16 @@ export default function Hero() {
           <h1
             id="hero-title"
             style={delay(80)}
-            className="hero-in m-0 text-[clamp(44px,6vw,88px)] leading-[1.02] font-light tracking-[-0.035em] text-ivory"
+            className="hero-in m-0 text-[clamp(44px,6vw,80px)] leading-[1.02] font-light tracking-[-0.035em] text-ivory"
           >
             {hero.titleLines[0]}
             <br />
             {hero.titleLines[1]}
           </h1>
+          {/* Narrower from 1024 to 1279px, where a wider line would run onto the bright edge of the cell. */}
           <p
             style={delay(200)}
-            className="hero-in m-0 max-w-[560px] text-[clamp(18px,1.39vw,20px)] leading-[1.6] text-pretty text-mist"
+            className="hero-in m-0 max-w-[560px] text-[clamp(18px,1.39vw,20px)] leading-[1.6] text-pretty text-mist lg:max-w-[480px] xl:max-w-[560px]"
           >
             {hero.subline}
           </p>
@@ -41,6 +42,26 @@ export default function Hero() {
               {hero.secondaryCta.label}
             </a>
           </div>
+          {/* The focus areas, listed from content.ts so they stay in sync with the cards.
+              From 1024 to 1279px the line wraps after two areas, keeping clear of the image's bright DNA strand. */}
+          <p style={delay(440)} className="hero-in m-0">
+            <a
+              href="#focus"
+              className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] leading-6 text-mist no-underline lg:max-w-[400px] xl:max-w-none"
+            >
+              <span className="text-xs leading-6 font-semibold tracking-[0.16em] text-gold uppercase">
+                {focus.eyebrow}
+              </span>
+              {/* Each area carries its own dot, so a wrapped line starts cleanly. */}
+              {focus.areas.map((area, i) => (
+                <span key={area.title} className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                  <span aria-hidden="true" className="size-1 rounded-full bg-ivory/40" />
+                  <span className="u-link">{area.title}</span>
+                  {i === focus.areas.length - 1 && <ArrowIcon className="stroke-gold" />}
+                </span>
+              ))}
+            </a>
+          </p>
         </div>
       </div>
 

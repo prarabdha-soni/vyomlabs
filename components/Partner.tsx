@@ -4,7 +4,7 @@ import { ArrowIcon, Eyebrow, container, h2Class } from "./ui";
 export default function Partner() {
   return (
     <section id="partner" aria-labelledby="partner-title" className="on-dark bg-teal text-ivory">
-      <div className={`${container} flex flex-col gap-14 py-[clamp(80px,9vw,128px)]`}>
+      <div className={`${container} flex flex-col gap-14 py-[clamp(64px,9vw,128px)]`}>
         <div className="flex flex-col gap-6">
           <Eyebrow tone="dark" reveal>
             {partner.eyebrow}

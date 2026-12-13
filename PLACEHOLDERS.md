@@ -6,7 +6,6 @@ Everything below is a stand-in. Each one is marked `TODO` in `content.ts` (the f
 | --- | --- | --- | --- |
 | Contact email | `CONTACT_EMAIL` in `content.ts` | `[CONTACT EMAIL]` | Contact section, form error message, email fallback |
 | City | `CITY` in `content.ts` | `[City]` | Contact section ("[City], India") |
-| Domain | `SITE_URL` in `content.ts` | `https://vyomlabs.vercel.app` | Canonical links, `sitemap.xml`, `robots.txt`, social previews. Change it if you move to a custom domain, e.g. `https://www.your-domain.com` (a trailing slash is fine). |
 | Legal name | `LEGAL_NAME` in `content.ts` | `[Legal company name]` | Footer |
 | CIN | `CIN` in `content.ts` | `[CIN]` | Footer |
 | Registered address | `REGISTERED_ADDRESS` in `content.ts` | `[Registered office address]` | Footer |

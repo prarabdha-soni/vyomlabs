@@ -7,7 +7,7 @@ const detailLabel = "text-xs leading-4 font-semibold tracking-[0.14em] text-mute
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-ivory">
-      <div className={`${container} py-[clamp(80px,9vw,128px)]`}>
+      <div className={`${container} py-[clamp(64px,9vw,128px)]`}>
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
             <Eyebrow reveal>{contact.eyebrow}</Eyebrow>

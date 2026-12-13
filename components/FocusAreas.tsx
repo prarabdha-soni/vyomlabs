@@ -5,7 +5,7 @@ import { Eyebrow, container, h2Class, leadClass } from "./ui";
 export default function FocusAreas() {
   return (
     <section id="focus" aria-labelledby="focus-title" className="bg-ivory">
-      <div className={`${container} py-[clamp(80px,9vw,128px)]`}>
+      <div className={`${container} py-[clamp(64px,9vw,128px)]`}>
         <div className="flex flex-wrap items-end gap-x-16 gap-y-6">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
             <Eyebrow reveal>{focus.eyebrow}</Eyebrow>
@@ -25,14 +25,14 @@ export default function FocusAreas() {
         >
           {focus.areas.map((area, i) => (
             <li key={area.title} data-reveal="" className="flex">
-              <article className="lift flex w-full flex-col rounded-[2px] border border-line bg-surface">
+              <article className="flex w-full flex-col rounded-[2px] border border-line bg-surface">
                 <div className="relative aspect-[5/4] overflow-hidden rounded-t-[2px] bg-obsidian">
                   <Image
                     src={area.image.src}
                     alt={area.image.alt}
                     fill
                     sizes="(min-width: 1288px) 400px, (min-width: 768px) 31vw, calc(100vw - 48px)"
-                    className="zoom object-cover"
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-[clamp(24px,2.2vw,32px)]">

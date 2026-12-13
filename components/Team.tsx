@@ -19,8 +19,8 @@ function PhotoPlaceholder() {
 export default function Team() {
   return (
     <section id="team" aria-labelledby="team-title" className="bg-ivory">
-      <div className={`${container} pb-[clamp(80px,9vw,128px)]`}>
-        <div className="flex flex-wrap items-end gap-x-16 gap-y-6 border-t border-line pt-[clamp(80px,9vw,128px)]">
+      <div className={`${container} pb-[clamp(64px,9vw,128px)]`}>
+        <div className="flex flex-wrap items-end gap-x-16 gap-y-6 border-t border-line pt-[clamp(64px,9vw,128px)]">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
             <Eyebrow reveal>{teamSection.eyebrow}</Eyebrow>
             <h2 id="team-title" data-reveal="" className={`${h2Class} text-obsidian`}>

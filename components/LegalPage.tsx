@@ -13,7 +13,7 @@ function Placeholder() {
 export default function LegalPage({ title, sections }: { title: string; sections: string[] }) {
   return (
     <section aria-labelledby="legal-title" className="bg-ivory">
-      <div className={`${container} pt-[clamp(48px,7vw,104px)] pb-[clamp(80px,9vw,128px)]`}>
+      <div className={`${container} pt-[clamp(48px,7vw,104px)] pb-[clamp(64px,9vw,128px)]`}>
         <div className="flex max-w-[760px] flex-col gap-8">
           <h1
             id="legal-title"

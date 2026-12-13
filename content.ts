@@ -5,8 +5,8 @@
 export const CONTACT_EMAIL = "[CONTACT EMAIL]";
 // TODO: replace with the city Vyom Labs is based in.
 export const CITY = "[City]";
-// TODO: update if the site moves to a custom domain (used for the canonical link, sitemap and social previews).
-export const SITE_URL = "https://vyomlabs.vercel.app";
+// The live site address, used for the canonical link, sitemap and social previews.
+export const SITE_URL = "https://www.vyom-labs.in";
 // TODO: registered company details, shown in the footer.
 export const LEGAL_NAME = "[Legal company name]";
 export const CIN = "[CIN]";
@@ -152,6 +152,8 @@ export const approach = {
       icon: "monitor",
       title: "Clinical research",
       body: "Studies and trials at partner hospitals, from patient matching to data collection, run to global standards.",
+      // Shown as a three-step line under the text; taken from the sentence above.
+      steps: ["Patient matching", "Data collection", "Global standards"],
     },
   ] as const,
 };

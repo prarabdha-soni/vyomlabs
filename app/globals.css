@@ -168,6 +168,11 @@
   a.u-link:hover::after {
     transform: scaleX(1);
   }
+  /* Header scrollspy: the link for the section in view keeps a gold underline. */
+  a.u-link[aria-current="location"]::after {
+    background-color: var(--color-gold);
+    transform: scaleX(1);
+  }
 
   /* Cards lift 2px with a soft shadow; their images ease in slightly. */
   .lift {
