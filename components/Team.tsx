@@ -23,7 +23,7 @@ export default function Team() {
         <div className="flex flex-wrap items-end gap-x-16 gap-y-6 border-t border-line pt-[clamp(64px,9vw,128px)]">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
             <Eyebrow reveal>{teamSection.eyebrow}</Eyebrow>
-            <h2 id="team-title" data-reveal="" className={`${h2Class} text-obsidian`}>
+            <h2 id="team-title" data-reveal="" className={`${h2Class} text-ink`}>
               {teamSection.title}
             </h2>
           </div>
@@ -38,7 +38,7 @@ export default function Team() {
         >
           {team.map((person, i) => (
             <li key={`${person.name}-${i}`} data-reveal="" className="flex">
-              <article className="lift flex w-full flex-col rounded-[2px] border border-line bg-surface">
+              <article className="lift flex w-full flex-col rounded-[2px] border border-line bg-surface shadow-card">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-t-[2px] bg-[#e9e5dc]">
                   {person.photo ? (
                     <Image
@@ -54,7 +54,7 @@ export default function Team() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-6">
-                  <h3 className="m-0 text-xl leading-[1.3] font-normal tracking-[-0.01em] text-obsidian">{person.name}</h3>
+                  <h3 className="m-0 text-xl leading-[1.3] font-normal tracking-[-0.01em] text-ink">{person.name}</h3>
                   <p className="m-0 text-xs leading-4 font-semibold tracking-[0.12em] text-teal uppercase">{person.role}</p>
                   <p className="m-0 mt-1 text-base leading-[1.55] text-pretty text-body">{person.background}</p>
                   {isUrl(person.linkedin) && (
@@ -63,7 +63,7 @@ export default function Team() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${person.name} on LinkedIn`}
-                      className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-2 text-sm font-medium text-obsidian no-underline"
+                      className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-2 text-sm font-medium text-ink no-underline"
                     >
                       <LinkedInIcon size={16} />
                       <span className="u-link">{teamSection.linkedinLabel}</span>

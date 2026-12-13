@@ -11,7 +11,7 @@ export default function Contact() {
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
             <Eyebrow reveal>{contact.eyebrow}</Eyebrow>
-            <h2 id="contact-title" data-reveal="" className={`${h2Class} text-obsidian`}>
+            <h2 id="contact-title" data-reveal="" className={`${h2Class} text-ink`}>
               {contact.title}
             </h2>
             <p data-reveal="" className={`${leadClass} max-w-[440px] text-body`}>
@@ -23,7 +23,7 @@ export default function Contact() {
                 <div className="flex flex-col gap-2">
                   <dt className={detailLabel}>{contact.emailLabel}</dt>
                   <dd className="m-0">
-                    <a href={mailtoHref()} className="text-xl font-light text-obsidian no-underline [overflow-wrap:anywhere]">
+                    <a href={mailtoHref()} className="text-xl font-light text-ink no-underline [overflow-wrap:anywhere]">
                       <span className="u-link">{CONTACT_EMAIL}</span>
                     </a>
                   </dd>
@@ -31,7 +31,7 @@ export default function Contact() {
               )}
               <div className="flex flex-col gap-2">
                 <dt className={detailLabel}>{contact.locationLabel}</dt>
-                <dd className="m-0 text-xl font-light text-obsidian">{contact.location}</dd>
+                <dd className="m-0 text-xl font-light text-ink">{contact.location}</dd>
               </div>
             </dl>
           </div>

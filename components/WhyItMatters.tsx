@@ -29,16 +29,14 @@ function StatValue({ value }: { value: string }) {
 
 export default function WhyItMatters() {
   return (
-    <section id="why" aria-labelledby="why-title" className="on-dark bg-teal text-ivory">
+    <section id="why" aria-labelledby="why-title" className="bg-tint text-ink">
       <div className={`${container} grid gap-x-8 gap-y-10 py-[clamp(64px,9vw,128px)] sm:gap-y-14 lg:grid-cols-12`}>
         <div className="flex min-w-0 flex-col gap-7 lg:col-span-5">
-          <Eyebrow tone="dark" reveal>
-            {why.eyebrow}
-          </Eyebrow>
-          <h2 id="why-title" data-reveal="" className={`${h2Class} text-ivory`}>
+          <Eyebrow reveal>{why.eyebrow}</Eyebrow>
+          <h2 id="why-title" data-reveal="" className={`${h2Class} text-ink`}>
             {why.title}
           </h2>
-          <p data-reveal="" className={`${leadClass} max-w-[520px] text-mist`}>
+          <p data-reveal="" className={`${leadClass} max-w-[520px] text-body`}>
             {why.body}
           </p>
         </div>
@@ -48,12 +46,12 @@ export default function WhyItMatters() {
           className="m-0 grid list-none grid-cols-2 gap-x-5 gap-y-10 p-0 sm:gap-x-8 sm:gap-y-12 lg:col-span-6 lg:col-start-7 lg:self-center"
         >
           {why.stats.map((stat) => (
-            <li key={stat.value} data-reveal="" className="flex min-w-0 flex-col gap-3 border-t border-ivory/20 pt-5 sm:pt-6">
-              <p className="m-0 text-[40px] leading-none font-light tracking-[-0.04em] text-ivory tabular-nums sm:text-[clamp(52px,5vw,72px)]">
+            <li key={stat.value} data-reveal="" className="flex min-w-0 flex-col gap-3 border-t border-ink/15 pt-5 sm:pt-6">
+              <p className="m-0 text-[40px] leading-none font-light tracking-[-0.04em] text-teal tabular-nums sm:text-[clamp(52px,5vw,72px)]">
                 <StatValue value={stat.value} />
               </p>
-              <p className="m-0 text-[15px] leading-[1.5] text-pretty text-ivory sm:text-base sm:leading-[1.55]">{stat.text}</p>
-              <p className="m-0 text-xs leading-[17px] text-mist sm:text-[13px] sm:leading-[18px]">{stat.source}</p>
+              <p className="m-0 text-[15px] leading-[1.5] text-pretty text-ink sm:text-base sm:leading-[1.55]">{stat.text}</p>
+              <p className="m-0 text-xs leading-[17px] text-muted sm:text-[13px] sm:leading-[18px]">{stat.source}</p>
             </li>
           ))}
         </ul>

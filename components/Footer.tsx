@@ -5,7 +5,7 @@ import { HashLink, LinkedInIcon, Logo, container } from "./ui";
 
 export default function Footer({ home }: { home: boolean }) {
   return (
-    <footer className="on-dark bg-obsidian text-ivory">
+    <footer className="border-t border-line bg-surface text-ink">
       <div className={`${container} flex flex-col gap-14 pt-[clamp(64px,6vw,88px)] pb-10`}>
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
           <div className="flex max-w-[420px] flex-[1_1_320px] flex-col items-start gap-4">
@@ -17,14 +17,14 @@ export default function Footer({ home }: { home: boolean }) {
             >
               <Logo />
             </HashLink>
-            <p className="m-0 text-base leading-[1.6] text-mist">{footer.tagline}</p>
+            <p className="m-0 text-base leading-[1.6] text-body">{footer.tagline}</p>
             {isUrl(LINKEDIN_URL) && (
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={footer.linkedinLabel}
-                className="btn btn-ghost mt-2 size-11 p-0"
+                className="btn btn-line mt-2 size-11 p-0"
               >
                 <LinkedInIcon />
               </a>
@@ -38,7 +38,7 @@ export default function Footer({ home }: { home: boolean }) {
                   <HashLink
                     home={home}
                     hash={link.href}
-                    className="flex min-h-10 items-center text-lg font-light text-ivory no-underline"
+                    className="flex min-h-10 items-center text-lg font-light text-ink no-underline"
                   >
                     <span className="u-link">{link.label}</span>
                   </HashLink>
@@ -48,30 +48,30 @@ export default function Footer({ home }: { home: boolean }) {
           </nav>
 
           <div className="flex flex-[0_1_300px] flex-col gap-2.5 text-[13px] leading-[18px]">
-            <p className="m-0 font-semibold tracking-[0.12em] text-gold uppercase">{LEGAL_NAME}</p>
-            <p className="m-0 text-mist">
+            <p className="m-0 font-semibold tracking-[0.12em] text-ink uppercase">{LEGAL_NAME}</p>
+            <p className="m-0 text-muted">
               {footer.cinLabel}: {CIN}
             </p>
-            <address className="text-mist not-italic">
+            <address className="text-muted not-italic">
               {footer.addressLabel}: {REGISTERED_ADDRESS}
             </address>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-ivory/12 pt-6 text-[13px] leading-[18px] text-mist">
+        <div className="flex flex-col gap-4 border-t border-line pt-6 text-[13px] leading-[18px] text-muted">
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             <p className="m-0">{footer.copyright}</p>
             <ul role="list" className="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
               {footer.legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-6 items-center text-mist no-underline">
+                  <Link href={link.href} className="inline-flex min-h-6 items-center text-muted no-underline">
                     <span className="u-link">{link.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="m-0 text-xs leading-[18px] text-mist">{footer.imageNote}</p>
+          <p className="m-0 text-xs leading-[18px] text-muted">{footer.imageNote}</p>
         </div>
       </div>
     </footer>

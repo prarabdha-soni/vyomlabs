@@ -4,19 +4,22 @@
   --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Vyom Labs palette */
-  --color-obsidian: #080d14;
-  --color-teal: #123b40;
-  --color-gold: #c9a66b;
-  --color-ivory: #f4f2ed;
+  --color-ivory: #f8f4ed; /* primary background */
+  --color-surface: #ffffff; /* secondary background: white sections, cards and panels */
+  --color-tint: #e5efec; /* subtle section background */
+  --color-teal: #123b40; /* primary brand colour: buttons, labels, numbers, links */
+  --color-gold: #c9a66b; /* accent, decoration only: 2.1:1 on ivory is too low for text */
+  --color-ink: #14282b; /* primary text and headings: 13:1 or more */
 
-  /* Supporting tones (contrast measured against ivory, teal and obsidian) */
-  --color-surface: #fbfaf7; /* cards and panels on ivory */
-  --color-body: #3e464d; /* body text on light: 8.6:1 on ivory */
-  --color-muted: #5d646b; /* secondary text on light: 5.4:1 on ivory */
-  --color-mist: #a7afb2; /* secondary text on dark: 5.5:1 on teal, 8.7:1 on obsidian */
-  --color-line: #dcd7cc; /* hairlines on light */
-  --color-field: #858b91; /* form field borders: 3:1 on white, surface and ivory */
-  --color-error: #b42318; /* form validation: 5.9:1 on ivory */
+  /* Supporting tones. Contrast is the lowest of ivory, white and tint (tint is always the lowest). */
+  --color-body: #3a4e51; /* body text: 7.5:1 */
+  --color-muted: #55686b; /* secondary text: 5.0:1 */
+  --color-line: #e2dcd1; /* hairlines and card borders */
+  --color-field: #7c8a8c; /* form field borders: 3:1 */
+  --color-error: #b42318; /* form validation: 5.6:1 */
+
+  /* Cards at rest: a hairline border plus this faint shadow. */
+  --shadow-card: 0 1px 2px rgb(20 40 43 / 0.04), 0 14px 32px -22px rgb(20 40 43 / 0.2);
 
   --breakpoint-lg: 64rem; /* 1024px: desktop nav */
 }
@@ -54,10 +57,6 @@
     outline: 2px solid var(--color-teal);
     outline-offset: 3px;
     border-radius: 2px;
-  }
-
-  .on-dark :focus-visible {
-    outline-color: var(--color-gold);
   }
 }
 
@@ -105,41 +104,23 @@
   .btn:disabled::before {
     opacity: 0;
   }
-  /* Primary on dark: ivory, warming to gold */
-  .btn-ivory {
-    background-color: var(--color-ivory);
-    color: var(--color-obsidian);
-  }
-  .btn-ivory::before {
-    background-color: var(--color-gold);
-  }
-  /* Primary on light: obsidian, deepening to teal */
-  .btn-obsidian {
-    background-color: var(--color-obsidian);
-    color: var(--color-ivory);
-  }
-  .btn-obsidian::before {
+  /* Primary: deep teal, deepening to ink */
+  .btn-teal {
     background-color: var(--color-teal);
-  }
-  /* Secondary on dark: hairline outline */
-  .btn-ghost {
-    border: 1px solid rgb(244 242 237 / 0.35);
     color: var(--color-ivory);
   }
-  .btn-ghost::before {
-    inset: -1px;
-    border: 1px solid var(--color-ivory);
-    background-color: rgb(244 242 237 / 0.06);
+  .btn-teal::before {
+    background-color: var(--color-ink);
   }
-  /* Secondary on light: hairline outline */
+  /* Secondary: hairline outline */
   .btn-line {
-    border: 1px solid rgb(8 13 20 / 0.25);
-    color: var(--color-obsidian);
+    border: 1px solid rgb(20 40 43 / 0.25);
+    color: var(--color-ink);
   }
   .btn-line::before {
     inset: -1px;
-    border: 1px solid var(--color-obsidian);
-    background-color: rgb(8 13 20 / 0.04);
+    border: 1px solid var(--color-ink);
+    background-color: rgb(20 40 43 / 0.04);
   }
 
   /* Arrow icons nudge right when their link or button is hovered. */
@@ -168,9 +149,9 @@
   a.u-link:hover::after {
     transform: scaleX(1);
   }
-  /* Header scrollspy: the link for the section in view keeps a gold underline. */
+  /* Header scrollspy: the link for the section in view keeps a teal underline. */
   a.u-link[aria-current="location"]::after {
-    background-color: var(--color-gold);
+    background-color: var(--color-teal);
     transform: scaleX(1);
   }
 
@@ -185,24 +166,10 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    box-shadow: 0 22px 44px -26px rgb(8 13 20 / 0.4);
+    box-shadow: 0 22px 44px -26px rgb(20 40 43 / 0.35);
     opacity: 0;
     pointer-events: none;
     transition: opacity 200ms ease-out;
-  }
-  .lift-dark::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: rgb(244 242 237 / 0.05);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease-out;
-  }
-  .lift-dark::after {
-    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
   }
   .zoom {
     transition: transform 200ms ease-out;
@@ -220,9 +187,27 @@
     animation: menu-in 180ms ease-out;
   }
 
+  /* Hero: blends the light illustration into the ivory page. No dark overlays. */
+  .hero-blend {
+    /* Phones and tablets: the image sits under the text, fading in from the page above and out into it below. */
+    background:
+      linear-gradient(180deg, var(--color-ivory) 0%, rgb(248 244 237 / 0) 16%),
+      linear-gradient(0deg, var(--color-ivory) 0%, rgb(248 244 237 / 0) 14%);
+  }
+  @media (min-width: 64rem) {
+    .hero-blend {
+      /* The image fills the hero. Its left side is already pale: an ivory wash evens it out to the page colour
+         behind the text. The top softens behind the header (and hides a faint mark in the image's corner),
+         and the bottom fades into the next section. */
+      background:
+        linear-gradient(90deg, var(--color-ivory) 0%, rgb(248 244 237 / 0.82) 24%, rgb(248 244 237 / 0) 50%),
+        linear-gradient(180deg, rgb(248 244 237 / 0.75) 0%, rgb(248 244 237 / 0) 20%),
+        linear-gradient(0deg, var(--color-ivory) 0%, rgb(248 244 237 / 0) 16%);
+    }
+  }
+
   @media (hover: hover) {
-    .lift:hover::after,
-    .lift-dark:hover::before {
+    .lift:hover::after {
       opacity: 1;
     }
   }
@@ -243,26 +228,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .btn:active:not(:disabled) {
       transform: scale(0.97);
-    }
-  }
-
-  /* Hero: shade over the image so the text stays readable. */
-  .hero-shade {
-    /* Phones and tablets: only blends the top edge into the text area above. */
-    background: linear-gradient(180deg, var(--color-obsidian) 0%, rgb(8 13 20 / 0) 26%);
-  }
-  @media (min-width: 64rem) {
-    .hero-shade {
-      background:
-        linear-gradient(180deg, rgb(8 13 20 / 0.7) 0%, rgb(8 13 20 / 0) 26%),
-        linear-gradient(
-          90deg,
-          var(--color-obsidian) 0%,
-          rgb(8 13 20 / 0.92) 30%,
-          rgb(8 13 20 / 0.45) 52%,
-          rgb(8 13 20 / 0) 72%
-        ),
-        linear-gradient(0deg, rgb(8 13 20 / 0.55) 0%, rgb(8 13 20 / 0) 22%);
     }
   }
 }

@@ -1,18 +1,15 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 
-/** Small uppercase label with the gold square, used above section headings. */
+/** Small uppercase teal label with the gold square, used above section headings. */
 export function Eyebrow({
   children,
-  tone = "light",
   as: Tag = "p",
   id,
   reveal = false,
   className = "",
 }: {
   children: ReactNode;
-  /** "light" sections: teal text. "dark" sections: gold text. */
-  tone?: "light" | "dark";
   as?: "p" | "h2";
   id?: string;
   reveal?: boolean;
@@ -22,9 +19,7 @@ export function Eyebrow({
     <Tag
       id={id}
       data-reveal={reveal ? "" : undefined}
-      className={`m-0 flex items-center gap-3 text-xs leading-4 font-semibold tracking-[0.16em] uppercase ${
-        tone === "dark" ? "text-gold" : "text-teal"
-      } ${className}`}
+      className={`m-0 flex items-center gap-3 text-xs leading-4 font-semibold tracking-[0.16em] text-teal uppercase ${className}`}
     >
       <span aria-hidden="true" className="size-1.5 shrink-0 bg-gold" />
       <span>{children}</span>
@@ -56,11 +51,11 @@ export function LinkedInIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-/** The ring-and-orbit mark, drawn for dark backgrounds. */
+/** The ring-and-orbit mark, drawn for light backgrounds. */
 export function LogoMark() {
   return (
     <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="14" cy="14" r="12" stroke="#F4F2ED" strokeWidth="1.6" />
+      <circle cx="14" cy="14" r="12" stroke="#14282B" strokeWidth="1.6" />
       <ellipse
         cx="14"
         cy="14"
@@ -70,7 +65,7 @@ export function LogoMark() {
         stroke="#C9A66B"
         strokeWidth="1.8"
       />
-      <circle cx="14" cy="14" r="2.6" fill="#F4F2ED" />
+      <circle cx="14" cy="14" r="2.6" fill="#14282B" />
     </svg>
   );
 }
@@ -79,7 +74,7 @@ export function LogoMark() {
 export function Wordmark() {
   return (
     <span className="text-xl whitespace-nowrap tracking-[0.18em]">
-      <span className="font-semibold text-ivory">VYOM</span> <span className="font-normal text-mist">LABS</span>
+      <span className="font-semibold text-ink">VYOM</span> <span className="font-normal text-muted">LABS</span>
     </span>
   );
 }

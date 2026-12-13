@@ -17,7 +17,7 @@ export default function LegalPage({ title, sections }: { title: string; sections
         <div className="flex max-w-[760px] flex-col gap-8">
           <h1
             id="legal-title"
-            className="m-0 text-[clamp(40px,5vw,72px)] leading-[1.03] font-light tracking-[-0.035em] text-obsidian"
+            className="m-0 text-[clamp(40px,5vw,72px)] leading-[1.03] font-light tracking-[-0.035em] text-ink"
           >
             {title}
           </h1>
@@ -25,7 +25,7 @@ export default function LegalPage({ title, sections }: { title: string; sections
           <ol className="m-0 mt-6 flex list-none flex-col border-t border-line p-0">
             {sections.map((heading, i) => (
               <li key={heading} className="flex flex-col gap-4 border-b border-line py-8">
-                <h2 className="m-0 flex gap-4 text-2xl leading-[1.25] font-normal tracking-[-0.015em] text-obsidian">
+                <h2 className="m-0 flex gap-4 text-2xl leading-[1.25] font-normal tracking-[-0.015em] text-ink">
                   <span aria-hidden="true" className="w-8 shrink-0 font-light text-teal tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>

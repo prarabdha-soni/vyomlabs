@@ -24,7 +24,7 @@ export const site = {
   title: "Vyom Labs — Advancing medicine with data and AI",
   description:
     "Vyom Labs brings together clinical data, AI and partner hospitals to help develop better treatments for metabolic disease.",
-  ogImageAlt: "Conceptual illustration of a cell surrounded by a network of connected data points",
+  ogImageAlt: "Conceptual illustration of a cell, with its nucleus and mitochondria, releasing small gold particles",
 };
 
 // Scientific imagery, all in /public/images/vyom. These are conceptual
@@ -34,25 +34,25 @@ const images = {
     src: "/images/vyom/hero-cell.webp",
     width: 1672,
     height: 941,
-    alt: "Conceptual illustration of a cell surrounded by a network of connected data points and a strand of DNA",
+    alt: "Conceptual illustration of a cell, with its nucleus and mitochondria, releasing small gold particles",
   },
   atlas: {
     src: "/images/vyom/vyom-atlas.webp",
-    width: 1122,
-    height: 1402,
-    alt: "Conceptual illustration of a human figure formed from connected data points, with strands of DNA",
+    width: 1402,
+    height: 1122,
+    alt: "Conceptual illustration of a human figure formed from connected data points, linked to a DNA strand, a medical scan, a protein, a chart and a heat map",
   },
   insights: {
     src: "/images/vyom/vyom-insights.webp",
     width: 1402,
     height: 1122,
-    alt: "Conceptual illustration of a protein structure with a small molecule bound in its pocket",
+    alt: "Conceptual illustration of a protein structure with a small molecule bound in its pocket, above a landscape of data points",
   },
   diabetes: {
     src: "/images/vyom/research-diabetes.webp",
     width: 1402,
     height: 1122,
-    alt: "Conceptual illustration of pancreatic beta cells releasing insulin granules",
+    alt: "Conceptual illustration of a cluster of pancreatic beta cells releasing insulin granules beside a blood vessel",
   },
   fattyLiver: {
     src: "/images/vyom/research-fatty-liver.webp",

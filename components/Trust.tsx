@@ -10,7 +10,7 @@ export default function Trust() {
         <div className="flex flex-col gap-y-10 border-t border-line py-[clamp(64px,9vw,128px)] sm:gap-y-12 lg:grid lg:grid-cols-12 lg:gap-x-8">
           <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-[152px] lg:col-span-5 lg:self-start">
             <Eyebrow reveal>{trust.eyebrow}</Eyebrow>
-            <h2 id="trust-title" data-reveal="" className={`${h2Class} text-obsidian`}>
+            <h2 id="trust-title" data-reveal="" className={`${h2Class} text-ink`}>
               {trust.title}
             </h2>
             <p data-reveal="" className={`${leadClass} max-w-[440px] text-body`}>
@@ -33,7 +33,7 @@ export default function Trust() {
                   {item.number}
                 </span>
                 <div className="flex min-w-0 flex-col gap-3">
-                  <h3 className="m-0 text-2xl leading-[1.25] font-normal tracking-[-0.015em] text-obsidian">
+                  <h3 className="m-0 text-2xl leading-[1.25] font-normal tracking-[-0.015em] text-ink">
                     {item.title}
                   </h3>
                   <p className="m-0 text-base leading-[1.6] text-pretty text-body">{item.body}</p>

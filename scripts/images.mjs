@@ -30,17 +30,18 @@ for (const [name, widths] of Object.entries(WIDTHS)) {
 }
 
 // Open Graph / Twitter preview: 1200x630 JPEG for widest compatibility.
+// Cropped from the bottom, which drops a faint mark in the hero image's top-right corner.
 await sharp(path.join(dir, "hero-cell.webp"))
-  .resize(1200, 630, { fit: "cover", position: "centre" })
+  .resize(1200, 630, { fit: "cover", position: "south" })
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile(path.join(root, "app", "opengraph-image.jpg"));
 await sharp(path.join(root, "app", "opengraph-image.jpg")).toFile(
   path.join(root, "app", "twitter-image.jpg"),
 );
 
-// Favicons from the logo mark: obsidian ring, gold orbit.
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="#080D14" stroke-width="1.6"/><ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-24 14 14)" stroke="#C9A66B" stroke-width="1.8"/><circle cx="14" cy="14" r="2.6" fill="#080D14"/></svg>`;
+// Favicons from the logo mark: ink ring, gold orbit.
+const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="#14282B" stroke-width="1.6"/><ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-24 14 14)" stroke="#C9A66B" stroke-width="1.8"/><circle cx="14" cy="14" r="2.6" fill="#14282B"/></svg>`;
 await writeFile(path.join(root, "app", "icon.svg"), logo);
-const padded = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="-4 -4 36 36"><rect x="-4" y="-4" width="36" height="36" fill="#F4F2ED"/>${logo.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
+const padded = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="-4 -4 36 36"><rect x="-4" y="-4" width="36" height="36" fill="#F8F4ED"/>${logo.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
 await sharp(Buffer.from(padded)).png().toFile(path.join(root, "app", "apple-icon.png"));
 console.log("og image, icon.svg, apple-icon.png written");

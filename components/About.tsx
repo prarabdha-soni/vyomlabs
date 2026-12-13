@@ -13,7 +13,7 @@ export default function About() {
           </div>
           <p
             data-reveal=""
-            className="m-0 min-w-0 flex-[1_1_560px] text-[clamp(26px,2.8vw,40px)] leading-[1.25] font-light tracking-[-0.02em] text-pretty text-obsidian"
+            className="m-0 min-w-0 flex-[1_1_560px] text-[clamp(26px,2.8vw,40px)] leading-[1.25] font-light tracking-[-0.02em] text-pretty text-ink"
           >
             {about.statement} <span className="text-muted">{about.statementMuted}</span>
           </p>
